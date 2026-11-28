@@ -1,10 +1,8 @@
 let wallArray = [];
 
-class Wall {
+class Wall extends Entity{
     constructor(x, y) {
-        this.x = x;
-        this.y = y;
-        this.sprite = wallSprite;
+        super(x, y, wallSprite);
     }
 
     getX() {
