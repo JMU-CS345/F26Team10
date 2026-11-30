@@ -4,11 +4,12 @@ const EnemyType = Object.freeze({
   Snake: 'snake',
 });
 
-class Enemy extends Entity {
-    constructor(x, y, sprite, type) {
-        super(x, y, sprite); 
-        this.type = type;
+let enemyArray = [];
 
+class Enemy extends Entity {
+    constructor(x, y, type) {
+        this.type = type;
+        super(x, y, sprite); 
         switch(type) {
             case EnemyType.Mouse:
                 this.health = 1;

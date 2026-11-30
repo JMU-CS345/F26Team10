@@ -24,6 +24,10 @@ async function setup() {
     wallArray[i] = new Wall(0 + (50 * i) , 0 + (50 * i));
   }
 
+  for (let i = 0; i < 3; i ++) {
+    enemyArray[i] = new Enemy(0 + (50 * i) , 0 + (50 * i),)
+  }
+
   loaded = true;
 }
 
@@ -150,4 +154,20 @@ function drawWalls() {
 
 function drawBackground() {
   image(backgroundSprite, 0, 0);
+}
+
+function entitiesAlive() {
+  for (wall of wallArray) {
+    if (!wall.isAlive()) {
+      let index = wallArray.indexOf(wall);
+      wallArray.splice(index, 1);
+    }
+  }
+
+  for (enemy of enemyArray) {
+    if (!enemy.isAlive()) {
+      let index = enemyArray.indexOf(enemy);
+      enemyArray.splice(index, 1);
+    }
+  }
 }
