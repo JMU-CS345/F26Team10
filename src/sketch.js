@@ -25,7 +25,7 @@ async function setup() {
   }
 
   for (let i = 0; i < 3; i ++) {
-    enemyArray[i] = new Enemy(0 + (50 * i) , 0 + (50 * i),)
+    enemyArray[i] = new Enemy(0 + (50 * i) , 100 + (50 * i), EnemyType.Mouse);
   }
 
   loaded = true;
@@ -91,6 +91,7 @@ function draw() {
       drawGrid();
       drawPlayer();
       drawWalls();
+      drawEnemies();
       drawSettings();
     }
   }
@@ -154,6 +155,13 @@ function drawWalls() {
 
 function drawBackground() {
   image(backgroundSprite, 0, 0);
+}
+
+function drawEnemies() {
+  entitiesAlive();
+  for (enemy of enemyArray) {
+    image(enemy.getSprite(), enemy.getX(), enemy.getY());
+  }
 }
 
 function entitiesAlive() {

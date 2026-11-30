@@ -15,17 +15,17 @@ class Enemy extends Entity {
                 this.health = 1;
                 this.damage = 1;
                 this.dangerValue = 1;
-                this.sprite;
+                this.sprite = mouseSprite;
             case EnemyType.Spider:
                 this.health = 2;
                 this.damage = 1;
                 this.dangerValue = 1.5;
-                this.sprite;
+                this.sprite = spiderSprite;
             case EnemyType.Snake:
                 this.health = 2;
                 this.damage = 2;
                 this.dangerValue = 2;
-                this.sprite;
+                this.sprite = snakeSprite;
         }
     }
 }
