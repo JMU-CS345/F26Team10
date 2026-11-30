@@ -6,6 +6,7 @@ let isRunning = false;
 let player;
 let isSelecting = false;
 let charButtons = [];
+let settings;
 
 const playerSize = 50;
 const spriteWidth = 40;
@@ -45,6 +46,8 @@ function showStartScreen() {
 function startGame() {
   isSelecting = true;
   button.remove();
+  settings = createButton('SETTINGS');
+  settings.position = (750, -1);
 
   for (let i = 0; i < characters.length; i++) {
     let b = createButton(characters[i].name);
