@@ -1,5 +1,5 @@
 const EnemyType = Object.freeze({
-  Rat: 'rat',
+  Mouse: 'mouse',
   Spider: 'spider',
   Snake: 'snake',
 });
@@ -10,7 +10,7 @@ class Enemy extends Entity {
         this.type = type;
 
         switch(type) {
-            case EnemyType.Rat:
+            case EnemyType.Mouse:
                 this.health = 1;
                 this.damage = 1;
                 this.dangerValue = 1;

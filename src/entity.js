@@ -4,6 +4,8 @@ class Entity {
         this.y = y;
         this.sprite = sprite;
         this.direction = "down";
+        this.health = 5;
+        this.damage = 0;
     }
 
     setX(x) {
@@ -36,5 +38,16 @@ class Entity {
 
     getDirection() {
         return this.direction;
+    }
+
+    takeDamage(damage) {
+        this.health -= damage;
+        if (!this.isAlive()) {
+
+        }
+    }
+
+    isAlive() {
+        
     }
 }
