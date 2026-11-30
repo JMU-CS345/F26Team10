@@ -48,6 +48,6 @@ class Entity {
     }
 
     isAlive() {
-        
+        return this.health > 0;
     }
 }
