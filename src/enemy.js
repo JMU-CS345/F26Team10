@@ -8,8 +8,8 @@ let enemyArray = [];
 
 class Enemy extends Entity {
     constructor(x, y, type) {
+        super(x, y, null); 
         this.type = type;
-        super(x, y, sprite); 
         switch(type) {
             case EnemyType.Mouse:
                 this.health = 1;
