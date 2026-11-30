@@ -5,7 +5,7 @@ class Player extends Entity {
         this.class = 0;
         this.health = health;
         this.mana = mana;
-        this.inventory = {};
+        this.inventory = new Array(16).fill(null); ;
     }
 
     setClassID(characterID) {
@@ -36,29 +36,21 @@ class Player extends Entity {
         return this.inventory;
     }
 
-    setInventory(inventory) {
-        this.inventory = inventory;
-    }
-
-    addItem(item, quantity = 1) {
-        if (this.inventory[item]) {
-            this.inventory[item] += quantity;
-        } else {
-            this.inventory[item] = quantity;
+    addItem(item) {
+        for (let i = 0; i < this.inventory.length(); i ++) {
+            if (this.inventory[i] == null) {
+                this.inventory[i] = item;
+                break;
+            }
         }
     }
 
-    removeItem(item, quantity = 1) {
-        if (!this.inventory[item]) {
-            return false;
+    removeItem(item) {
+        for (let i = 0; i < this.inventory.length(); i ++) {
+            if (this.inventory[i] == item) {
+                this.inventory[i] = null;
+                break;
+            }
         }
-
-        this.inventory[item] -= quantity;
-
-        if (this.inventory[item] <= 0) {
-            delete this.inventory[item];
-        }
-
-        return true;
     }
 }
