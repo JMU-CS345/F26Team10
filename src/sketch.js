@@ -6,7 +6,10 @@ let isRunning = false;
 let player;
 let isSelecting = false;
 let charButtons = [];
-let enemyController = [];
+let enemyControllerArray = [];
+
+let lastTime = 0;
+const interval = 1000;
 
 const playerSize = 50;
 const spriteWidth = 40;
@@ -27,7 +30,7 @@ async function setup() {
 
   for (let i = 0; i < 3; i ++) {
     enemyArray[i] = new Enemy(50 + (50 * i) , 100 + (50 * i), EnemyType.MOUSE);
-    enemyController[i] = new EnemyController(enemyArray[i]);
+    enemyControllerArray[i] = new EnemyController(enemyArray[i]);
   }
 
   loaded = true;
@@ -97,6 +100,12 @@ function draw() {
       drawPlayer();
       drawWalls();
       drawEnemies();
+
+      if (millis() - lastTime >= interval) {
+        lastTime = millis();
+        updateEnemies();
+      }
+
       drawSettings();
     }
   }
@@ -181,4 +190,10 @@ function gameOver() {
 
   exitToStart();
   setup();
+}
+
+function updateEnemies() {
+  for (enemy of enemyControllerArray) {
+    enemy.move();
+  }
 }

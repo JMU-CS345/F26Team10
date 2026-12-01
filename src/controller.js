@@ -99,21 +99,31 @@ class EnemyController {
     }
 
     move() {
-        switch (this.type) {
+        console.log();
+        switch (this.enemy.getType()) {
             case EnemyType.MOUSE:
-                let direction = Direction[Math.floor(Math.random() * Direction.length)];
+                let directions = Object.values(Direction);
+                let direction = directions[Math.floor(Math.random() * directions.length)];
+                
+                if (!this.checkCollision(direction) || !loaded) {
+                    return;
+                }
                 switch (direction) {
                     case 'up':
-                        this.setY(this.getY() - 50);
+                        this.enemy.setY(this.enemyY -= gridDivision)
+                        this.enemyY = this.enemy.getY();
                         break;
                     case 'down':
-                        this.setY(this.getY() + 50);
+                        this.enemy.setY(this.enemyY += gridDivision)
+                        this.enemyY = this.enemy.getY();
                         break;
                     case 'left':
-                        this.setX(this.getX() - 50);
+                        this.enemy.setX(this.enemyX -= gridDivision)
+                        this.enemyX = this.enemy.getX();
                         break;
                     case 'right':
-                        this.setX(this.getX() + 50);
+                        this.enemy.setX(this.enemyX += gridDivision)
+                        this.enemyX = this.enemy.getX();
                         break;
                 }
                 break;
@@ -128,40 +138,40 @@ class EnemyController {
     checkCollision(direction) {
         switch (direction) {
             case Direction.LEFT:
-                return this.enemyX - gridDivision > 50 && !this.wallCollision('a');
+                return this.enemyX - gridDivision > 0 && !this.wallEnemyCollision(Direction.LEFT);
 
             case Direction.RIGHT:
-                return this.enemyX + gridDivision < mapSize - 50 && !this.wallCollision('d');
+                return this.enemyX + gridDivision < mapSize - 50 && !this.wallEnemyCollision(Direction.RIGHT);
 
             case Direction.DOWN:
-                return this.enemyY + gridDivision < mapSize - 50 && !this.wallCollision('s');
+                return this.enemyY + gridDivision < (mapSize / 2) - 50 && !this.wallEnemyCollision(Direction.DOWN);
 
             case Direction.UP:
-                return this.enemyY - gridDivision > 50 && !this.wallCollision('w');
+                return this.enemyY - gridDivision > 0 && !this.wallEnemyCollision(Direction.UP);
 
             default:
                 return false;
         }
     }
 
-    wallCollision(key) {
-        let nextX = this.playerX;
-        let nextY = this.playerY;
+    wallEnemyCollision(direction) {
+        let nextX = this.enemyX;
+        let nextY = this.enemyY;
 
-        switch (key) {
-            case 'a':
+        switch (direction) {
+            case Direction.LEFT:
                 nextX -= gridDivision;
                 break;
 
-            case 'd':
+            case Direction.RIGHT:
                 nextX += gridDivision;
                 break;
 
-            case 's':
+            case Direction.DOWN:
                 nextY += gridDivision;
                 break;
 
-            case 'w':
+            case Direction.UP:
                 nextY -= gridDivision;
                 break;
 
@@ -171,6 +181,12 @@ class EnemyController {
 
         for (let wall of wallArray) {
             if (wall.getX() === nextX && wall.getY() === nextY) {
+                return true;
+            }
+        }
+
+        for (let enemy of enemyArray) {
+            if (enemy.getX() === nextX && enemy.getY() === nextY) {
                 return true;
             }
         }

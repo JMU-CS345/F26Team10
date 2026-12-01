@@ -31,4 +31,12 @@ class Enemy extends Entity {
                 break;
         }
     }
+
+    getType() {
+        return this.type;
+    }
+
+    getDangerValue() {
+        return this.dangerValue;
+    }
 }
