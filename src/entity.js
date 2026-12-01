@@ -47,11 +47,13 @@ class Entity {
         return this.direction;
     }
 
+    getDamage() {
+        return this.damage;
+    }
+
     takeDamage(damage) {
         this.health -= damage;
-        if (!this.isAlive()) {
-
-        }
+        console.log(this.health);
     }
 
     isAlive() {

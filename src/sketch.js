@@ -29,7 +29,8 @@ async function setup() {
   }
 
   for (let i = 0; i < 3; i ++) {
-    enemyArray[i] = new Enemy(50 + (50 * i) , 100 + (50 * i), EnemyType.MOUSE);
+    let enemyType = Object.values(EnemyType);
+    enemyArray[i] = new Enemy(50 + (50 * i) , 100 + (50 * i), enemyType[i]);
     enemyControllerArray[i] = new EnemyController(enemyArray[i]);
   }
 
@@ -100,9 +101,9 @@ function draw() {
       drawPlayer();
       drawWalls();
       drawEnemies();
-
       if (millis() - lastTime >= interval) {
         lastTime = millis();
+        enemyCollision();
         updateEnemies();
       }
 
@@ -186,14 +187,21 @@ function entitiesAlive() {
 function gameOver() {
   wallArray = [];
   enemyArray = [];
-  player = null;
+  player = new player();
 
   exitToStart();
-  setup();
 }
 
 function updateEnemies() {
   for (enemy of enemyControllerArray) {
     enemy.move();
+  }
+}
+
+function enemyCollision() {
+  for (enemy of enemyArray) {
+    if (enemy.getX() === player.getX() && enemy.getY() === player.getY()) {
+      player.takeDamage(enemy.getDamage());
+    }
   }
 }
