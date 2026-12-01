@@ -1,9 +1,16 @@
+const Direction = Object.freeze({
+  UP: 'up',
+  DOWN: 'down',
+  LEFT: 'left',
+  RIGHT: 'right'
+});
+
 class Entity {
     constructor(x, y, sprite) {
         this.x = x;
         this.y = y;
         this.sprite = sprite;
-        this.direction = "down";
+        this.direction = Direction.DOWN;
         this.health = 5;
         this.damage = 0;
     }

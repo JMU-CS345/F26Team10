@@ -6,6 +6,7 @@ let isRunning = false;
 let player;
 let isSelecting = false;
 let charButtons = [];
+let enemyController = [];
 
 const playerSize = 50;
 const spriteWidth = 40;
@@ -25,7 +26,8 @@ async function setup() {
   }
 
   for (let i = 0; i < 3; i ++) {
-    enemyArray[i] = new Enemy(0 + (50 * i) , 100 + (50 * i), EnemyType.Mouse);
+    enemyArray[i] = new Enemy(50 + (50 * i) , 100 + (50 * i), EnemyType.MOUSE);
+    enemyController[i] = new EnemyController(enemy);
   }
 
   loaded = true;
@@ -165,17 +167,6 @@ function drawEnemies() {
 }
 
 function entitiesAlive() {
-  for (wall of wallArray) {
-    if (!wall.isAlive()) {
-      let index = wallArray.indexOf(wall);
-      wallArray.splice(index, 1);
-    }
-  }
-
-  for (enemy of enemyArray) {
-    if (!enemy.isAlive()) {
-      let index = enemyArray.indexOf(enemy);
-      enemyArray.splice(index, 1);
-    }
-  }
+  wallArray = wallArray.filter(wall => wall.isAlive());
+  enemyArray = enemyArray.filter(enemy => enemy.isAlive());
 }

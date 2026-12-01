@@ -90,3 +90,39 @@ class PlayerController {
         return false;
     }
 }
+
+class EnemyController {
+    constructor(enemy) {
+        this.enemy = enemy;
+        this.enemyX = enemyX.getX();
+        this.enemyY = enemyY.getY();
+    }
+
+    move() {
+        switch (this.type) {
+            case EnemyType.MOUSE:
+                let direction = Direction[Math.floor(Math.random() * Direction.length)];
+                switch (direction) {
+                    case 'up':
+                        this.setY(this.getY() - 50);
+                        break;
+                    case 'down':
+                        this.setY(this.getY() + 50);
+                        break;
+                    case 'left':
+                        this.setX(this.getX() - 50);
+                        break;
+                    case 'right':
+                        this.setX(this.getX() + 50);
+                        break;
+                }
+                break;
+            case EnemyType.SPIDER:
+                break;
+            case EnemyType.SNAKE:
+                break;
+        }
+    }
+
+    checkCollisions
+}
