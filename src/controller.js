@@ -44,10 +44,10 @@ class PlayerController {
                 return this.playerX - gridDivision > 0 && !this.wallCollision('a');
 
             case 'd':
-                return this.playerX + gridDivision < mapSize && !this.wallCollision('d');
+                return this.playerX + gridDivision < mapSize - 50 && !this.wallCollision('d');
 
             case 's':
-                return this.playerY + gridDivision < mapSize && !this.wallCollision('s');
+                return this.playerY + gridDivision < (mapSize / 2) -  50 && !this.wallCollision('s');
 
             case 'w':
                 return this.playerY - gridDivision > 0 && !this.wallCollision('w');
@@ -94,8 +94,8 @@ class PlayerController {
 class EnemyController {
     constructor(enemy) {
         this.enemy = enemy;
-        this.enemyX = enemyX.getX();
-        this.enemyY = enemyY.getY();
+        this.enemyX = enemy.getX();
+        this.enemyY = enemy.getY();
     }
 
     move() {
@@ -124,5 +124,56 @@ class EnemyController {
         }
     }
 
-    checkCollisions
+
+    checkCollision(direction) {
+        switch (direction) {
+            case Direction.LEFT:
+                return this.enemyX - gridDivision > 50 && !this.wallCollision('a');
+
+            case Direction.RIGHT:
+                return this.enemyX + gridDivision < mapSize - 50 && !this.wallCollision('d');
+
+            case Direction.DOWN:
+                return this.enemyY + gridDivision < mapSize - 50 && !this.wallCollision('s');
+
+            case Direction.UP:
+                return this.enemyY - gridDivision > 50 && !this.wallCollision('w');
+
+            default:
+                return false;
+        }
+    }
+
+    wallCollision(key) {
+        let nextX = this.playerX;
+        let nextY = this.playerY;
+
+        switch (key) {
+            case 'a':
+                nextX -= gridDivision;
+                break;
+
+            case 'd':
+                nextX += gridDivision;
+                break;
+
+            case 's':
+                nextY += gridDivision;
+                break;
+
+            case 'w':
+                nextY -= gridDivision;
+                break;
+
+            default:
+                return false;
+        }
+
+        for (let wall of wallArray) {
+            if (wall.getX() === nextX && wall.getY() === nextY) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

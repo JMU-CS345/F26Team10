@@ -27,7 +27,7 @@ async function setup() {
 
   for (let i = 0; i < 3; i ++) {
     enemyArray[i] = new Enemy(50 + (50 * i) , 100 + (50 * i), EnemyType.MOUSE);
-    enemyController[i] = new EnemyController(enemy);
+    enemyController[i] = new EnemyController(enemyArray[i]);
   }
 
   loaded = true;
@@ -89,6 +89,9 @@ function draw() {
   }
   if (isRunning) {
     if (loaded) {
+      if (!player.isAlive()) {
+        gameOver();
+      }
       drawBackground();
       drawGrid();
       drawPlayer();
@@ -169,4 +172,13 @@ function drawEnemies() {
 function entitiesAlive() {
   wallArray = wallArray.filter(wall => wall.isAlive());
   enemyArray = enemyArray.filter(enemy => enemy.isAlive());
+}
+
+function gameOver() {
+  wallArray = [];
+  enemyArray = [];
+  player = null;
+
+  exitToStart();
+  setup();
 }
