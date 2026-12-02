@@ -3,6 +3,7 @@ describe("Player movement", function () {
   let player;
   let playerController;
   let wallArray;
+  
   beforeEach(function() {
     loaded = true;
 
