@@ -80,7 +80,7 @@ function exitToStart() {
     inventoryButton.remove();
     settingsButton.remove();
     isRunning = false;
-    showStartScreen();
+    resetGame();
     button.elt.focus();
 }
 
