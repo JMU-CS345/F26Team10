@@ -47,4 +47,15 @@ function drawInventory() {
     strokeWeight(2);
     rect(invX, invY, invW, invH);
     line(invX + invW / 2, invY, invX + invW / 2, invY + invH);
+    const invSprite = player.getSprite();
+    const invSpriteW = 200;
+    const invSpriteH = invSpriteW * invSprite.height / invSprite.width;
+    imageMode(CENTER);
+    image(invSprite, invX + invW / 4, invY + invH / 2, invSpriteW, invSpriteH);
+    fill(0);
+    noStroke();
+    textAlign(CENTER, CENTER);
+    textSize(30);
+    text('INVENTORY', invX + (invW * 3) / 4, invY + 40);
+    pop();
 }
