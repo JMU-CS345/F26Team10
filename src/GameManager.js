@@ -6,99 +6,98 @@ let player;
 let enemyControllerArray = [];
 
 function showStartScreen() {
-  clear();
-  image(start_background, 0, 0);
-  image(start_logo, 0, 0);
+    clear();
+    image(start_background, 0, 0);
+    image(start_logo, 0, 0);
 
-  textSize(70);
-  textAlign(CENTER, CENTER);
-  fill(255);
+    textSize(70);
+    textAlign(CENTER, CENTER);
+    fill(255);
 
-  
-  button = createButton('PLAY');
-  button.position(780, 450);
-  button.mouseClicked(startGame);
+    button = createButton('PLAY');
+    button.position(780, 450);
+    button.mouseClicked(startGame);
 }
 
 
 function startGame() {
-  isSelecting = true;
-  button.remove();
+    isSelecting = true;
+    button.remove();
 
-  for (let i = 0; i < characters.length; i++) {
-    let b = createButton(characters[i].name);
-    b.size(120, 40);
-    b.position(540 + i * 200, 500);
-    b.mouseClicked(() => chooseCharacter(i));
-    charButtons.push(b);
-  }
+    for (let i = 0; i < characters.length; i++) {
+        let b = createButton(characters[i].name);
+        b.size(120, 40);
+        b.position(540 + i * 200, 500);
+        b.mouseClicked(() => chooseCharacter(i));
+        charButtons.push(b);
+    }
 }
 
 function chooseCharacter(i) {
-  if (!loaded) return;
+    if (!loaded) return;
 
-  down = characters[i].down;
-  left = characters[i].left;
-  up = characters[i].up;
-  right = characters[i].right;
-  player.setSprite(down);
-  player.setClassID(i)
+    down = characters[i].down;
+    left = characters[i].left;
+    up = characters[i].up;
+    right = characters[i].right;
+    player.setSprite(down);
+    player.setClassID(i)
 
-  for (let b of charButtons) b.remove();
-  charButtons = [];
+    for (let b of charButtons) b.remove();
+    charButtons = [];
 
-  isSelecting = false;
-  isRunning = true;
-  spriteHeight = spriteWidth * player.getSprite().height / player.getSprite().width;
+    isSelecting = false;
+    isRunning = true;
+    spriteHeight = spriteWidth * player.getSprite().height / player.getSprite().width;
 
-  createSettingsButton();
-  createInvButton();
-  backgroundMusic.loop();
+    createSettingsButton();
+    createInvButton();
+    backgroundMusic.loop();
 }
 
 function entitiesAlive() {
-  wallArray = wallArray.filter(wall => wall.isAlive());
-  enemyArray = enemyArray.filter(enemy => enemy.isAlive());
-  enemyControllerArray = enemyControllerArray.filter(controller => controller.enemy.isAlive());
+    wallArray = wallArray.filter(wall => wall.isAlive());
+    enemyArray = enemyArray.filter(enemy => enemy.isAlive());
+    enemyControllerArray = enemyControllerArray.filter(controller => controller.enemy.isAlive());
 }
 
 function gameOver() {
-  resetGame();
+    resetGame();
 }
 
 function initializeGame() {
-  // Create player
-  player = new Player(400, 400, 5, 10);
-  playerController = new PlayerController(player);
+    // Create player
+    player = new Player(400, 400, 5, 10);
+    playerController = new PlayerController(player);
 
-  // Create walls
-  wallArray = [];
-  for (let i = 0; i < 5; i++) {
-    wallArray.push(new Wall(50 * i, 50 * i));
-  }
+    // Create walls
+    wallArray = [];
+    for (let i = 0; i < 5; i++) {
+        wallArray.push(new Wall(50 * i, 50 * i));
+    }
 
-  // Create enemies and their controllers
-  enemyArray = [];
-  enemyControllerArray = [];
+    // Create enemies and their controllers
+    enemyArray = [];
+    enemyControllerArray = [];
 
-  let enemyTypes = Object.values(EnemyType);
+    let enemyTypes = Object.values(EnemyType);
 
-  for (let i = 0; i < 3; i++) {
-    let enemy = new Enemy(
-      50 + (50 * i),
-      100 + (50 * i),
-      enemyTypes[i]
-    );
+    for (let i = 0; i < 3; i++) {
+        let enemy = new Enemy(
+            50 + (50 * i),
+            100 + (50 * i),
+            enemyTypes[i]
+        );
 
-    enemyArray.push(enemy);
-    enemyControllerArray.push(
-      new EnemyController(enemy, player)
-    );
-  }
+        enemyArray.push(enemy);
+        enemyControllerArray.push(
+            new EnemyController(enemy, player)
+        );
+    }
 
-  // Reset timers
-  lastDamageTime = -Infinity;
-  lastTime = millis();
+    // Reset timers
+    lastDamageTime = -Infinity;
+    lastTime = millis();
 }
 
 function resetGame() {
@@ -106,6 +105,11 @@ function resetGame() {
     isSelecting = false;
     isSettingsOpen = false;
     isLoaded = false;
+
+    if (settingsButton) {
+        settingsButton.remove();
+        settingsButton = null;
+    }
 
     // Reset game entities
     initializeGame();
