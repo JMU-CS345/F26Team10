@@ -20,7 +20,7 @@ function createSettingsButton() {
 }
 
 function openSettings() {
-  if (isSettingsOpen) return;
+  if (isSettingsOpen || isInventoryOpen) return;
   isSettingsOpen = true;
   settingsButton.hide();
 
@@ -74,6 +74,8 @@ function changeVolume(amount) {
 
 function exitToStart() {
     closeSettings();
+    closeInventory();
+    inventoryButton.remove();
     settingsButton.remove();
     isRunning = false;
     showStartScreen();
