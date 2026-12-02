@@ -11,7 +11,7 @@ const interval = 500;
 let lastDamageTime = -Infinity;
 const invulnerabilityDuration = 2000; // 3 seconds
 
-const playerSize = 50;  
+const playerSize = 50;
 const spriteWidth = 40;
 
 
@@ -22,57 +22,6 @@ async function setup() {
 
   loaded = true;
 }
-
-
-function showStartScreen() {
-  image(start_background, 0, 0);
-
-  textSize(70);
-  textAlign(CENTER, CENTER);
-  fill(255);
-
-  text('MageQuest', width / 2, height / 2);
-  button = createButton('PLAY');
-  button.position(780, 450);
-  button.mouseClicked(startGame);
-}
-
-
-function startGame() {
-  isSelecting = true;
-  button.remove();
-  settings = createButton('SETTINGS');
-  settings.position = (750, -1);
-
-  for (let i = 0; i < characters.length; i++) {
-    let b = createButton(characters[i].name);
-    b.size(120, 40);
-    b.position(540 + i * 200, 500);
-    b.mouseClicked(() => chooseCharacter(i));
-    charButtons.push(b);
-  }
-}
-
-function chooseCharacter(i) {
-  if (!loaded) return;
-
-  down = characters[i].down;
-  left = characters[i].left;
-  up = characters[i].up;
-  right = characters[i].right;
-  player.setSprite(down);
-  player.setClassID(i)
-
-  for (let b of charButtons) b.remove();
-  charButtons = [];
-
-  isSelecting = false;
-  isRunning = true;
-  spriteHeight = spriteWidth * player.getSprite().height / player.getSprite().width;
-  
-  createSettingsButton();
-}
-
 
 function draw() {
   if (isSelecting) {
