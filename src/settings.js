@@ -76,7 +76,7 @@ function exitToStart() {
     closeSettings();
     settingsButton.remove();
     isRunning = false;
-    showStartScreen();
+    resetGame();
     button.elt.focus();
 }
 

@@ -12,15 +12,15 @@ class Enemy extends Entity {
         this.type = type;
         switch(this.type) {
             case EnemyType.MOUSE:
-                this.health = 1;
-                this.damage = 1;
-                this.dangerValue = 1;
-                this.setSprite(mouseSprite);
-                break;
-            case EnemyType.SPIDER:
                 this.health = 2;
                 this.damage = 1;
                 this.dangerValue = 1.5;
+                this.setSprite(mouseSprite);
+                break;
+            case EnemyType.SPIDER:
+                this.health = 1;
+                this.damage = 1;
+                this.dangerValue = 1;
                 this.setSprite(spiderSprite);
                 break;
             case EnemyType.SNAKE:
