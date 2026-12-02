@@ -47,7 +47,7 @@ class PlayerController {
                 return this.playerX + gridDivision < mapSize - 50 && !this.wallCollision('d');
 
             case 's':
-                return this.playerY + gridDivision < (mapSize / 2) -  50 && !this.wallCollision('s');
+                return this.playerY + gridDivision < (mapSize / 2) - 50 && !this.wallCollision('s');
 
             case 'w':
                 return this.playerY - gridDivision > 0 && !this.wallCollision('w');
@@ -92,48 +92,157 @@ class PlayerController {
 }
 
 class EnemyController {
-    constructor(enemy) {
+    constructor(enemy, player) {
         this.enemy = enemy;
+        this.player = player;
         this.enemyX = enemy.getX();
         this.enemyY = enemy.getY();
     }
 
     move() {
-        console.log();
+        if (!loaded) return;
+
         switch (this.enemy.getType()) {
             case EnemyType.MOUSE:
-                let directions = Object.values(Direction);
-                let direction = directions[Math.floor(Math.random() * directions.length)];
-                
-                if (!this.checkCollision(direction) || !loaded) {
-                    return;
-                }
-                switch (direction) {
-                    case 'up':
-                        this.enemy.setY(this.enemyY -= gridDivision)
-                        this.enemyY = this.enemy.getY();
-                        break;
-                    case 'down':
-                        this.enemy.setY(this.enemyY += gridDivision)
-                        this.enemyY = this.enemy.getY();
-                        break;
-                    case 'left':
-                        this.enemy.setX(this.enemyX -= gridDivision)
-                        this.enemyX = this.enemy.getX();
-                        break;
-                    case 'right':
-                        this.enemy.setX(this.enemyX += gridDivision)
-                        this.enemyX = this.enemy.getX();
-                        break;
-                }
+                this.moveMouse();
                 break;
             case EnemyType.SPIDER:
+                this.moveSpider();
                 break;
             case EnemyType.SNAKE:
+                this.moveSnake();
                 break;
         }
     }
 
+    moveInDirection(direction) {
+        switch (direction) {
+            case Direction.UP:
+                this.enemyY -= gridDivision;
+                break;
+
+            case Direction.DOWN:
+                this.enemyY += gridDivision;
+                break;
+
+            case Direction.LEFT:
+                this.enemyX -= gridDivision;
+                break;
+
+            case Direction.RIGHT:
+                this.enemyX += gridDivision;
+                break;
+        }
+
+        this.enemy.setX(this.enemyX);
+        this.enemy.setY(this.enemyY);
+    }
+
+    moveMouse() {
+        let directions = Object.values(Direction);
+        let availableDirections = [];
+
+        // Find every direction the mouse can legally move
+        for (let direction of directions) {
+            if (this.checkCollision(direction)) {
+                availableDirections.push(direction);
+            }
+        }
+
+        // If no directions are available, the mouse cannot move
+        if (availableDirections.length === 0) {
+            return;
+        }
+
+        // Randomly choose from the available directions
+        let randomIndex = Math.floor(Math.random() * availableDirections.length);
+
+        let chosenDirection = availableDirections[randomIndex];
+
+        this.moveInDirection(chosenDirection);
+    }
+
+    moveSpider() {
+        let directions = [];
+
+        let dx = this.player.getX() - this.enemyX;
+        let dy = this.player.getY() - this.enemyY;
+
+        if (dx < 0) directions.push(Direction.LEFT);
+        if (dx > 0) directions.push(Direction.RIGHT);
+        if (dy < 0) directions.push(Direction.UP);
+        if (dy > 0) directions.push(Direction.DOWN);
+
+        // Try the available directions in random order.
+        directions.sort(() => Math.random() - 0.5);
+
+        for (let direction of directions) {
+            if (this.checkCollision(direction)) {
+                this.moveInDirection(direction);
+                return;
+            }
+        }
+    }
+
+    moveSnake() {
+        // Predict where the player is heading
+        let targetX = this.player.getX();
+        let targetY = this.player.getY();
+
+        switch (this.player.getDirection()) {
+            case Direction.UP:
+                targetY -= gridDivision;
+                break;
+            case Direction.DOWN:
+                targetY += gridDivision;
+                break;
+            case Direction.LEFT:
+                targetX -= gridDivision;
+                break;
+            case Direction.RIGHT:
+                targetX += gridDivision;
+                break;
+        }
+
+        // Determine which directions move closer to the target
+        let directions = Object.values(Direction);
+
+        directions.sort((a, b) => {
+            return this.getDistance(a, targetX, targetY) - this.getDistance(b, targetX, targetY);
+        });
+
+        // Move in the best available direction
+        for (let direction of directions) {
+            if (this.checkCollision(direction)) {
+                this.moveInDirection(direction);
+                return;
+            }
+        }
+    }
+
+    getDistance(direction, targetX, targetY) {
+        let nextX = this.enemyX;
+        let nextY = this.enemyY;
+
+        switch (direction) {
+            case Direction.UP:
+                nextY -= gridDivision;
+                break;
+            case Direction.DOWN:
+                nextY += gridDivision;
+                break;
+            case Direction.LEFT:
+                nextX -= gridDivision;
+                break;
+            case Direction.RIGHT:
+                nextX += gridDivision;
+                break;
+        }
+
+        // Manhattan distance
+        return Math.abs(targetX - nextX) +
+            Math.abs(targetY - nextY);
+    }
 
     checkCollision(direction) {
         switch (direction) {

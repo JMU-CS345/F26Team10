@@ -11,6 +11,9 @@ let enemyControllerArray = [];
 let lastTime = 0;
 const interval = 1000;
 
+let lastDamageTime = -Infinity;
+const invulnerabilityDuration = 2000; // 3 seconds
+
 const playerSize = 50;
 const spriteWidth = 40;
 let spriteHeight;
@@ -18,27 +21,16 @@ let spriteHeight;
 
 
 async function setup() {
-  createCanvas(mapSize, mapSize/2);
+  createCanvas(mapSize, mapSize / 2);
+  initializeGame();
   showStartScreen();
-  
-  player = new Player(400, 400, 5, 10);
-  playerController = new PlayerController(player);
-
-  for (let i = 0; i < 5; i++) {
-    wallArray[i] = new Wall(0 + (50 * i) , 0 + (50 * i));
-  }
-
-  for (let i = 0; i < 3; i ++) {
-    let enemyType = Object.values(EnemyType);
-    enemyArray[i] = new Enemy(50 + (50 * i) , 100 + (50 * i), enemyType[i]);
-    enemyControllerArray[i] = new EnemyController(enemyArray[i]);
-  }
 
   loaded = true;
 }
 
 
 function showStartScreen() {
+  clear();
   image(start_background, 0, 0);
 
   textSize(70);
@@ -81,7 +73,7 @@ function chooseCharacter(i) {
   isSelecting = false;
   isRunning = true;
   spriteHeight = spriteWidth * player.getSprite().height / player.getSprite().width;
-  
+
   createSettingsButton();
 }
 
@@ -95,6 +87,7 @@ function draw() {
     if (loaded) {
       if (!player.isAlive()) {
         gameOver();
+        return;
       }
       drawBackground();
       drawGrid();
@@ -144,6 +137,21 @@ function drawGrid() {
 }
 
 function drawPlayer() {
+
+  let currentTime = millis();
+
+  // Check if the player is currently invulnerable
+  let isInvulnerable =
+    currentTime - lastDamageTime < invulnerabilityDuration;
+
+  // Blink every 150 milliseconds
+  let isVisible = Math.floor(currentTime / 150) % 2 === 0;
+
+  // Don't draw the player during the invisible part of the blink
+  if (isInvulnerable && !isVisible) {
+    return;
+  }
+
   let direction;
   switch (player.getDirection()) {
     case 'down':
@@ -173,7 +181,6 @@ function drawBackground() {
 }
 
 function drawEnemies() {
-  entitiesAlive();
   for (enemy of enemyArray) {
     image(enemy.getSprite(), enemy.getX(), enemy.getY());
   }
@@ -182,26 +189,103 @@ function drawEnemies() {
 function entitiesAlive() {
   wallArray = wallArray.filter(wall => wall.isAlive());
   enemyArray = enemyArray.filter(enemy => enemy.isAlive());
+  enemyControllerArray = enemyControllerArray.filter(controller => controller.enemy.isAlive());
 }
 
 function gameOver() {
-  wallArray = [];
-  enemyArray = [];
-  player = new player();
-
-  exitToStart();
+  resetGame();
 }
 
 function updateEnemies() {
+  if (isSettingsOpen) {
+    return;
+  }
+
+  entitiesAlive();
   for (enemy of enemyControllerArray) {
     enemy.move();
   }
 }
 
 function enemyCollision() {
-  for (enemy of enemyArray) {
+  if (isSettingsOpen) {
+    return;
+  }
+
+  let currentTime = millis();
+
+  // Check whether the player is still invulnerable
+  if (currentTime - lastDamageTime < invulnerabilityDuration) {
+    return;
+  }
+
+  for (const enemy of enemyArray) {
+    if (!enemy.isAlive()) {
+      continue;
+    }
+
+    // Check whether the player and enemy occupy the same tile
     if (enemy.getX() === player.getX() && enemy.getY() === player.getY()) {
+
       player.takeDamage(enemy.getDamage());
+
+      // Start the invulnerability period
+      lastDamageTime = currentTime;
+
+      // Only take damage from one enemy per collision check
+      break;
     }
   }
+}
+
+function initializeGame() {
+  // Create player
+  player = new Player(400, 400, 5, 10);
+  playerController = new PlayerController(player);
+
+  // Create walls
+  wallArray = [];
+  for (let i = 0; i < 5; i++) {
+    wallArray.push(new Wall(50 * i, 50 * i));
+  }
+
+  // Create enemies and their controllers
+  enemyArray = [];
+  enemyControllerArray = [];
+
+  let enemyTypes = Object.values(EnemyType);
+
+  for (let i = 0; i < 3; i++) {
+    let enemy = new Enemy(
+      50 + (50 * i),
+      100 + (50 * i),
+      enemyTypes[i]
+    );
+
+    enemyArray.push(enemy);
+    enemyControllerArray.push(
+      new EnemyController(enemy, player)
+    );
+  }
+
+  // Reset timers
+  lastDamageTime = -Infinity;
+  lastTime = millis();
+}
+
+function resetGame() {
+    isRunning = false;
+    isSelecting = false;
+    isSettingsOpen = false;
+    isLoaded = false;
+
+    // Reset game entities
+    initializeGame();
+
+    // Reset timers
+    lastDamageTime = -Infinity;
+    lastTime = millis();
+
+    // Display the start screen
+    showStartScreen();
 }
