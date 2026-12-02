@@ -6,6 +6,7 @@ let isRunning = false;
 let player;
 let isSelecting = false;
 let charButtons = [];
+let settings;
 
 const playerSize = 50;
 const spriteWidth = 40;
@@ -30,12 +31,12 @@ async function setup() {
 
 function showStartScreen() {
   image(start_background, 0, 0);
+  image(start_logo, 0, 0);
 
   textSize(70);
   textAlign(CENTER, CENTER);
   fill(255);
 
-  text('MageQuest', width / 2, height / 2);
   button = createButton('PLAY');
   button.position(780, 450);
   button.mouseClicked(startGame);
@@ -45,6 +46,8 @@ function showStartScreen() {
 function startGame() {
   isSelecting = true;
   button.remove();
+  settings = createButton('SETTINGS');
+  settings.position = (750, -1);
 
   for (let i = 0; i < characters.length; i++) {
     let b = createButton(characters[i].name);
