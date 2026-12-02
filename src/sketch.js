@@ -74,6 +74,7 @@ function chooseCharacter(i) {
   
   createSettingsButton();
   createInvButton();
+  backgroundMusic.loop();
 }
 
 
