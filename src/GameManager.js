@@ -51,6 +51,8 @@ function chooseCharacter(i) {
   spriteHeight = spriteWidth * player.getSprite().height / player.getSprite().width;
 
   createSettingsButton();
+  createInvButton();
+  backgroundMusic.loop();
 }
 
 function entitiesAlive() {
