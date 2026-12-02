@@ -3,6 +3,7 @@ const gridDivision = 50;
 let button;
 
 let charButtons = [];
+let settings;
 
 let lastTime = 0;
 const interval = 500;
