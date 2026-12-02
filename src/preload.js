@@ -28,5 +28,5 @@ function preload() {
     wallSprite = loadImage('src/art/Wall_Sprite.png');
     backgroundSprite = loadImage('src/art/Dungeon_Background.png');
     start_background = loadImage('src/art/Start_Background.png');
-    backgroundMusic = loadSound('src/sound/pixel.mp3');
+    backgroundMusic = loadSound('src/sound/backgroundMusic.mp3');
 }
