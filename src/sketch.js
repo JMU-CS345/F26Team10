@@ -76,6 +76,8 @@ function chooseCharacter(i) {
   spriteHeight = spriteWidth * player.getSprite().height / player.getSprite().width;
   
   createSettingsButton();
+  createInvButton();
+  backgroundMusic.loop();
 }
 
 
@@ -89,8 +91,9 @@ function draw() {
       drawBackground();
       drawGrid();
       drawPlayer();
-      drawWalls();      
-      drawSettings(); 
+      drawWalls();
+      drawSettings();
+      drawInventory();
     }
   }
 }
