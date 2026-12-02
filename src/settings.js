@@ -5,6 +5,7 @@ let volume = 50;
 let volDown;
 let volUp;
 let exitButton;
+let backgroundMusic;
 
 const x = 600;
 const y = 200;
@@ -20,7 +21,7 @@ function createSettingsButton() {
 }
 
 function openSettings() {
-  if (isSettingsOpen) return;
+  if (isSettingsOpen || isInventoryOpen) return;
   isSettingsOpen = true;
   settingsButton.hide();
 
@@ -70,10 +71,13 @@ function toggleSettings() {
 
 function changeVolume(amount) {
     volume = constrain(volume + amount, 0, 100);
-}
+    backgroundMusic.setVolume(volume / 100);
+  }
 
 function exitToStart() {
     closeSettings();
+    closeInventory();
+    inventoryButton.remove();
     settingsButton.remove();
     isRunning = false;
     resetGame();

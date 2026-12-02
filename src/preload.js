@@ -36,4 +36,5 @@ function preload() {
     spiderSprite = loadImage('src/art/Spider.png');
     snakeSprite = loadImage('src/art/Snake.png');
     start_logo = loadImage('src/art/Start_Logo.png');
+    backgroundMusic = loadSound('src/sound/backgroundMusic.mp3');
 }

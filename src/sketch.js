@@ -46,6 +46,7 @@ function draw() {
       }
 
       drawSettings();
+      drawInventory();
     }
   }
 }
