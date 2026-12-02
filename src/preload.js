@@ -4,6 +4,7 @@ let start_background;
 let mouseSprite;
 let spiderSprite;
 let snakeSprite;
+let start_logo;
 
 const characters = [
     {
@@ -34,4 +35,5 @@ function preload() {
     mouseSprite = loadImage('src/art/Mouse.png');
     spiderSprite = loadImage('src/art/Spider.png');
     snakeSprite = loadImage('src/art/Snake.png');
+    start_logo = loadImage('src/art/Start_Logo.png');
 }
