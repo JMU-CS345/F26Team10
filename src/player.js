@@ -1,53 +1,57 @@
-class Player {
+class Player extends Entity {
     constructor(x, y, health, mana) {
-        this.x = x;
-        this.y = y;
+        super(x, y, characters[0].down);
+
         this.class = 0;
-        this.sprite = characters[0].down;
         this.health = health;
+        this.damage = 1;
         this.mana = mana;
-        this.inventory = {};
-        this.direction = 'down';
+        this.inventory = new Array(16).fill(null); ;
     }
 
     setClassID(characterID) {
         this.class = characterID;
     }
 
-    setSprite(img) {
-        this.sprite = img;
-    }
-
-    setX(x) {
-        this.x = x;
-    }
-
-    setY(y) {
-        this.y = y;
-    }
-
-    setDirection(direction) {
-        this.direction = direction;
-    }
-
-
     getClassID() {
         return this.class;
     }
 
-    getSprite() {
-        return this.sprite;
+    getHealth() {
+        return this.health;
     }
 
-    getX() {
-        return this.x;
+    setHealth(health) {
+        this.health = health;
     }
 
-    getY() {
-        return this.y;
+    getMana() {
+        return this.mana;
     }
 
-    getDirection() {
-        return this.direction;
+    setMana(mana) {
+        this.mana = mana;
+    }
+
+    getInventory() {
+        return this.inventory;
+    }
+
+    addItem(item) {
+        for (let i = 0; i < this.inventory.length(); i ++) {
+            if (this.inventory[i] == null) {
+                this.inventory[i] = item;
+                break;
+            }
+        }
+    }
+
+    removeItem(item) {
+        for (let i = 0; i < this.inventory.length(); i ++) {
+            if (this.inventory[i] == item) {
+                this.inventory[i] = null;
+                break;
+            }
+        }
     }
 }
