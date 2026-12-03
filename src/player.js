@@ -4,6 +4,7 @@ class Player extends Entity {
 
         this.class = 0;
         this.health = health;
+        this.damage = 1;
         this.mana = mana;
         this.inventory = new Array(16).fill(null); ;
     }
