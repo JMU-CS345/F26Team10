@@ -16,11 +16,13 @@ class Entity {
     }
 
     setX(x) {
-        this.x = x;
+        if (x < 0) this.x = Math.abs(x);
+        else this.x = x;
     }
 
     setY(y) {
-        this.y = y;
+        if (y < 0) this.y = Math.abs(y);
+        else this.y = y;
     }
 
     setSprite(sprite) {
@@ -29,6 +31,15 @@ class Entity {
 
     setDirection(direction) {
         this.direction = direction;
+    }
+
+    setDamage(damage) {
+        if(damage < 0) this.damage = 0;
+        else this.damage = damage;
+    }
+
+    setHealth(health) {
+        this.health = health;
     }
 
     getX() {
@@ -49,6 +60,10 @@ class Entity {
 
     getDamage() {
         return this.damage;
+    }
+
+    getHealth() {
+        return this.health;
     }
 
     takeDamage(damage) {

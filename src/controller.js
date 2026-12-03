@@ -4,6 +4,11 @@ class PlayerController {
         this.playerX = player.getX();
         this.playerY = player.getY();
         this.class = player.getClassID();
+        this.attackCooldown = 700;
+
+        this.isAttacking = false;
+        this.attackStartTime = 0;
+        this.attackDuration = 200;
     }
 
     move(key) {
@@ -90,29 +95,32 @@ class PlayerController {
         return false;
     }
 
-attack() {
-    let currentTime = millis();
+    attack() {
+        let currentTime = millis();
 
-    if (!loaded || !isRunning || isSettingsOpen) return;
-    if (currentTime - this.lastAttackTime < this.attackCooldown) return;
 
-    this.lastAttackTime = currentTime;
+        if (!loaded || !isRunning || isSettingsOpen) return;
+        if (currentTime - this.lastAttackTime < this.attackCooldown) return;
 
-    for (const controller of enemyControllerArray) {
-        let enemy = controller.enemy;
+        this.lastAttackTime = currentTime;
+        this.isAttacking = true;
+        this.attackStartTime = millis();
 
-        if (!enemy.isAlive()) continue;
+        for (const controller of enemyControllerArray) {
+            let enemy = controller.enemy;
 
-        if (this.isEnemyInAttackRange(enemy)) {
-            enemy.takeDamage(this.player.getDamage());
+            if (!enemy.isAlive()) continue;
 
-            if (enemy.isAlive()) {
-                controller.stun(1000);
-                controller.knockback(this.player.getDirection());
+            if (this.isEnemyInAttackRange(enemy)) {
+                enemy.takeDamage(this.player.getDamage());
+
+                if (enemy.isAlive()) {
+                    controller.stun(1000);
+                    controller.knockback(this.player.getDirection());
+                }
             }
         }
     }
-}
 
     isEnemyInAttackRange(enemy) {
         let dx = enemy.getX() - this.player.getX();
@@ -138,6 +146,50 @@ attack() {
             default:
                 return false;
         }
+    }
+
+    drawAttack() {
+        if (!this.isAttacking) return;
+
+        if (millis() - this.attackStartTime > this.attackDuration) {
+            this.isAttacking = false;
+            return;
+        }
+
+        push();
+
+        translate(
+            this.player.getX() + playerSize / 2,
+            this.player.getY() + playerSize / 2
+        );
+
+        let angle = 0;
+
+        switch (this.player.getDirection()) {
+            case Direction.UP:
+                angle = -HALF_PI;
+                break;
+
+            case Direction.DOWN:
+                angle = HALF_PI;
+                break;
+
+            case Direction.LEFT:
+                angle = PI;
+                break;
+
+            case Direction.RIGHT:
+                angle = 0;
+                break;
+        }
+
+        rotate(angle);
+
+        imageMode(CENTER);
+        image(attackSprite, playerSize, 0, 50, 50);
+
+        pop();
+        imageMode(CORNER);
     }
 }
 

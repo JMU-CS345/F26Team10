@@ -37,6 +37,7 @@ function draw() {
       drawBackground();
       drawGrid();
       drawPlayer();
+      playerController.drawAttack();
       drawWalls();
       drawEnemies();
       if (millis() - lastTime >= interval) {
@@ -177,4 +178,8 @@ function enemyCollision() {
       break;
     }
   }
+}
+
+function drawAttack() {
+
 }

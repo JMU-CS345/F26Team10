@@ -30,7 +30,8 @@ class Player extends Entity {
     }
 
     setMana(mana) {
-        this.mana = mana;
+        if (mana < 0) this.mana = Math.abs(mana);
+        else this.mana = mana;
     }
 
     getInventory() {
@@ -38,7 +39,7 @@ class Player extends Entity {
     }
 
     addItem(item) {
-        for (let i = 0; i < this.inventory.length(); i ++) {
+        for (let i = 0; i < this.inventory.length; i ++) {
             if (this.inventory[i] == null) {
                 this.inventory[i] = item;
                 break;
@@ -47,7 +48,7 @@ class Player extends Entity {
     }
 
     removeItem(item) {
-        for (let i = 0; i < this.inventory.length(); i ++) {
+        for (let i = 0; i < this.inventory.length; i ++) {
             if (this.inventory[i] == item) {
                 this.inventory[i] = null;
                 break;
