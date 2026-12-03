@@ -204,7 +204,7 @@ class EnemyController {
     }
 
     move() {
-        if (!loaded) return;
+        if (!loaded || !this.enemy.isAlive()) return;
 
         if (millis() < this.stunnedUntil) {
             return;

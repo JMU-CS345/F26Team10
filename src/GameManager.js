@@ -57,8 +57,14 @@ function chooseCharacter(i) {
 
 function entitiesAlive() {
     wallArray = wallArray.filter(wall => wall.isAlive());
-    enemyArray = enemyArray.filter(enemy => enemy.isAlive());
-    enemyControllerArray = enemyControllerArray.filter(controller => controller.enemy.isAlive());
+    enemyArray = enemyArray.filter(enemy =>
+        enemy.isAlive() || !enemy.isDeathAnimationFinished()
+    );
+
+    enemyControllerArray = enemyControllerArray.filter(controller =>
+        controller.enemy.isAlive() ||
+        !controller.enemy.isDeathAnimationFinished()
+    );
 }
 
 function gameOver() {

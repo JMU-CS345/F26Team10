@@ -39,7 +39,10 @@ function draw() {
       drawPlayer();
       playerController.drawAttack();
       drawWalls();
+
+      entitiesAlive();
       drawEnemies();
+
       if (millis() - lastTime >= interval) {
         lastTime = millis();
         enemyCollision();
@@ -131,7 +134,14 @@ function drawEnemies() {
   for (const controller of enemyControllerArray) {
     let enemy = controller.enemy;
 
-    if (!enemy.isAlive()) continue;
+    if (!enemy.isAlive()) {
+      image(
+        enemy.deathSprite,
+        enemy.getX(),
+        enemy.getY()
+      );
+      continue;
+    }
     if (controller.shouldFlash()) continue;
 
     image(
@@ -145,7 +155,6 @@ function drawEnemies() {
 function updateEnemies() {
   if (isSettingsOpen) return;
 
-  entitiesAlive();
   for (enemy of enemyControllerArray) {
     enemy.move();
   }
@@ -178,8 +187,4 @@ function enemyCollision() {
       break;
     }
   }
-}
-
-function drawAttack() {
-
 }

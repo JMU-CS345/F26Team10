@@ -6,6 +6,7 @@ let spiderSprite;
 let snakeSprite;
 let start_logo;
 let attackSprite;
+let deathSprite;
 
 const characters = [
     {
@@ -38,6 +39,7 @@ function preload() {
     snakeSprite = loadImage('src/art/Snake.png');
     start_logo = loadImage('src/art/Start_Logo.png');
     attackSprite = loadImage('src/art/Sword_Attack.png');
+    deathSprite = loadImage('src/art/Death.png');
 
     backgroundMusic = loadSound('src/sound/backgroundMusic.mp3');
 }
