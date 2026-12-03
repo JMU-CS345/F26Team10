@@ -127,8 +127,17 @@ function drawBackground() {
 }
 
 function drawEnemies() {
-  for (enemy of enemyArray) {
-    image(enemy.getSprite(), enemy.getX(), enemy.getY());
+  for (const controller of enemyControllerArray) {
+    let enemy = controller.enemy;
+
+    if (!enemy.isAlive()) continue;
+    if (controller.shouldFlash()) continue;
+
+    image(
+      enemy.getSprite(),
+      enemy.getX(),
+      enemy.getY(),
+    );
   }
 }
 

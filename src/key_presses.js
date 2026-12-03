@@ -1,8 +1,12 @@
+let attackKeyHeld = false;
+
 function keyPressed() {
   if (keyCode === ESCAPE) {
     if (isRunning) toggleSettings();
     return;
   }
+
+
 
   if (isRunning && isSettingsOpen) {
     if (keyCode === UP_ARROW) {
@@ -18,6 +22,11 @@ function keyPressed() {
   if (movementKey !== undefined) {
     playerController.move(movementKey);
   }
+
+  if (key === ' ' && !attackKeyHeld) {
+    attackKeyHeld = true;
+    playerController.attack();
+  }
 }
 
 function movementKeyPress(key) {
@@ -32,5 +41,11 @@ function movementKeyPress(key) {
   }
   else if (key === 'w' || key === 'W' || keyCode === UP_ARROW) {
     return 'w';
+  }
+}
+
+function keyReleased() {
+  if (key === ' ') {
+    attackKeyHeld = false;
   }
 }

@@ -53,7 +53,6 @@ class Entity {
 
     takeDamage(damage) {
         this.health -= damage;
-        console.log(this.health);
     }
 
     isAlive() {

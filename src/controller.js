@@ -89,6 +89,56 @@ class PlayerController {
         }
         return false;
     }
+
+attack() {
+    let currentTime = millis();
+
+    if (!loaded || !isRunning || isSettingsOpen) return;
+    if (currentTime - this.lastAttackTime < this.attackCooldown) return;
+
+    this.lastAttackTime = currentTime;
+
+    for (const controller of enemyControllerArray) {
+        let enemy = controller.enemy;
+
+        if (!enemy.isAlive()) continue;
+
+        if (this.isEnemyInAttackRange(enemy)) {
+            enemy.takeDamage(this.player.getDamage());
+
+            if (enemy.isAlive()) {
+                controller.stun(1000);
+                controller.knockback(this.player.getDirection());
+            }
+        }
+    }
+}
+
+    isEnemyInAttackRange(enemy) {
+        let dx = enemy.getX() - this.player.getX();
+        let dy = enemy.getY() - this.player.getY();
+
+        switch (this.player.getDirection()) {
+            case Direction.UP:
+                return dy === -gridDivision &&
+                    Math.abs(dx) <= gridDivision;
+
+            case Direction.DOWN:
+                return dy === gridDivision &&
+                    Math.abs(dx) <= gridDivision;
+
+            case Direction.LEFT:
+                return dx === -gridDivision &&
+                    Math.abs(dy) <= gridDivision;
+
+            case Direction.RIGHT:
+                return dx === gridDivision &&
+                    Math.abs(dy) <= gridDivision;
+
+            default:
+                return false;
+        }
+    }
 }
 
 class EnemyController {
@@ -97,10 +147,16 @@ class EnemyController {
         this.player = player;
         this.enemyX = enemy.getX();
         this.enemyY = enemy.getY();
+
+        this.stunnedUntil = 0;
     }
 
     move() {
         if (!loaded) return;
+
+        if (millis() < this.stunnedUntil) {
+            return;
+        }
 
         switch (this.enemy.getType()) {
             case EnemyType.MOUSE:
@@ -300,5 +356,27 @@ class EnemyController {
             }
         }
         return false;
+    }
+
+    stun(duration) {
+        this.stunnedUntil = millis() + duration;
+    }
+
+    knockback(direction) {
+        if (!this.checkCollision(direction)) {
+            return;
+        }
+
+        this.moveInDirection(direction);
+    }
+
+    isStunned() {
+        return millis() < this.stunnedUntil;
+    }
+
+    shouldFlash() {
+        if (!this.isStunned()) return false;
+
+        return Math.floor(millis() / 100) % 2 === 0;
     }
 }
