@@ -5,6 +5,7 @@ let mouseSprite;
 let spiderSprite;
 let snakeSprite;
 let start_logo;
+let settings_background;
 
 const characters = [
     {
@@ -37,4 +38,5 @@ function preload() {
     snakeSprite = loadImage('src/art/Snake.png');
     start_logo = loadImage('src/art/Start_Logo.png');
     backgroundMusic = loadSound('src/sound/backgroundMusic.mp3');
+    settings_background = loadImage('src/art/Settings_Background.png');
 }

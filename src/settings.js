@@ -27,7 +27,7 @@ function openSettings() {
 
   closeButton = createButton('X');
   closeButton.size(30, 30);
-  closeButton.position(x + w - 40, y + 10);
+  closeButton.position(x + w - 50, y - 10);
   closeButton.mouseClicked(closeSettings);
   
   volDown = createButton('▼');
@@ -91,9 +91,9 @@ function drawSettings() {
   fill(255);
   stroke(0);
   strokeWeight(2);
-  rect(x, y, w, h);
+  image(settings_background, x+10, y-20);
 
-  fill(0);
+  fill(255);
   noStroke();
   textAlign(CENTER, CENTER);
   textSize(30);
