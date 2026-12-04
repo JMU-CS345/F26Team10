@@ -7,6 +7,7 @@ let snakeSprite;
 let start_logo;
 let attackSprite;
 let deathSprite;
+let settings_background;
 
 const characters = [
     {
@@ -42,4 +43,5 @@ function preload() {
     deathSprite = loadImage('src/art/Death.png');
 
     backgroundMusic = loadSound('src/sound/backgroundMusic.mp3');
+    settings_background = loadImage('src/art/Settings_Background.png');
 }
