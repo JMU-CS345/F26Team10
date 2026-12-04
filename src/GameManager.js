@@ -62,8 +62,14 @@ function chooseCharacter(i) {
 
 function entitiesAlive() {
     wallArray = wallArray.filter(wall => wall.isAlive());
-    enemyArray = enemyArray.filter(enemy => enemy.isAlive());
-    enemyControllerArray = enemyControllerArray.filter(controller => controller.enemy.isAlive());
+    enemyArray = enemyArray.filter(enemy =>
+        enemy.isAlive() || !enemy.isDeathAnimationFinished()
+    );
+
+    enemyControllerArray = enemyControllerArray.filter(controller =>
+        controller.enemy.isAlive() ||
+        !controller.enemy.isDeathAnimationFinished()
+    );
 }
 
 function gameOver() {
@@ -109,7 +115,9 @@ function resetGame() {
     isRunning = false;
     isSelecting = false;
     isSettingsOpen = false;
-    isLoaded = false;
+
+    isInventoryOpen = false;
+    selectedItem = null;
 
     if (settingsButton) {
         settingsButton.remove();
@@ -122,10 +130,8 @@ function resetGame() {
     // Reset game entities
     initializeGame();
 
-    // Reset timers
     lastDamageTime = -Infinity;
     lastTime = millis();
 
-    // Display the start screen
     showStartScreen();
 }

@@ -1,16 +1,20 @@
 const EnemyType = Object.freeze({
-  MOUSE: 'mouse',
-  SPIDER: 'spider',
-  SNAKE: 'snake',
+    MOUSE: 'mouse',
+    SPIDER: 'spider',
+    SNAKE: 'snake',
 });
 
 let enemyArray = [];
 
 class Enemy extends Entity {
     constructor(x, y, type) {
-        super(x, y, null); 
+        super(x, y, null);
         this.type = type;
-        switch(this.type) {
+
+        this.deathSprite = deathSprite;
+        this.deathTime = null;
+
+        switch (this.type) {
             case EnemyType.MOUSE:
                 this.health = 2;
                 this.damage = 1;
@@ -30,6 +34,24 @@ class Enemy extends Entity {
                 this.setSprite(snakeSprite);
                 break;
         }
+    }
+
+    takeDamage(amount) {
+        // Don't allow an already-dead enemy to take more damage
+        if (!this.isAlive()) return;
+
+        super.takeDamage(amount);
+
+        if (!this.isAlive()) {
+            this.health = 0;
+            this.deathTime = millis();
+        }
+    }
+
+    isDeathAnimationFinished() {
+        if (this.deathTime === null) return false;
+
+        return millis() - this.deathTime >= 700;
     }
 
     getType() {

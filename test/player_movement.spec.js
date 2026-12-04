@@ -6,7 +6,7 @@ describe("Player movement", function () {
   
   beforeEach(function() {
     loaded = true;
-
+    isRunning = true;
     player = new Player(125, 125, 5, 10);
     playerController = new PlayerController(player);
     player.setSprite(characters[0].files[0]);

@@ -77,6 +77,14 @@ function changeVolume(amount) {
 }
 
 function exitToStart() {
+  isRunning = false;
+  isSelecting = true;
+  isSettingsOpen = false;
+  isInventoryOpen = false;
+
+  selectedItem = null;
+
+  showStartScreen();
   if (isSettingsOpen) closeSettings();
   isInventoryOpen = false;
   selectedItem = null;
