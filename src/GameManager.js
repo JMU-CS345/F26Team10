@@ -14,8 +14,10 @@ function showStartScreen() {
     textAlign(CENTER, CENTER);
     fill(255);
 
-    button = createButton('PLAY');
-    button.position(780, 450);
+    button = createImg('src/art/PlayButton.png', 'Play');
+    button.position(700, 450);
+    button.size(200, 200);
+    button.style('cursor', 'pointer');
     button.mouseClicked(startGame);
 }
 
