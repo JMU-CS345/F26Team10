@@ -14,6 +14,8 @@ const invulnerabilityDuration = 2000; // 3 seconds
 const playerSize = 50;
 const spriteWidth = 40;
 
+let isInventoryOpen = false;
+
 
 async function setup() {
   createCanvas(mapSize, mapSize / 2);
@@ -46,6 +48,7 @@ function draw() {
       }
 
       drawSettings();
+      drawInventoryButton();
       drawInventory();
     }
   }
@@ -133,7 +136,7 @@ function drawEnemies() {
 }
 
 function updateEnemies() {
-  if (isSettingsOpen) return;
+  if (isSettingsOpen || isInventoryOpen) return;
 
   entitiesAlive();
   for (enemy of enemyControllerArray) {
@@ -142,7 +145,7 @@ function updateEnemies() {
 }
 
 function enemyCollision() {
-  if (isSettingsOpen) return;
+  if (isSettingsOpen || isInventoryOpen) return;
 
   let currentTime = millis();
 
@@ -168,4 +171,8 @@ function enemyCollision() {
       break;
     }
   }
+}
+
+function mouseClicked() {
+  inventoryClick();
 }
