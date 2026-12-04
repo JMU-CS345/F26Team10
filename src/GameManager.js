@@ -118,7 +118,7 @@ function resetGame() {
         settingsButton.remove();
         settingsButton = null;
     }
-    
+
     if (backgroundMusic && backgroundMusic.isPlaying()) {
         backgroundMusic.stop();
     }
