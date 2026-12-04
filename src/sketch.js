@@ -136,7 +136,7 @@ function drawEnemies() {
 }
 
 function updateEnemies() {
-  if (isSettingsOpen) return;
+  if (isSettingsOpen || isInventoryOpen) return;
 
   entitiesAlive();
   for (enemy of enemyControllerArray) {
@@ -145,7 +145,7 @@ function updateEnemies() {
 }
 
 function enemyCollision() {
-  if (isSettingsOpen) return;
+  if (isSettingsOpen || isInventoryOpen) return;
 
   let currentTime = millis();
 

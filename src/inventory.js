@@ -13,6 +13,7 @@ const boxW = 78;
 const boxH = 76;
 const inventoryButtonW = 80;
 const inventoryButtonH = 80;
+const closeSize = 36;
 
 function inventoryButtonX() {
     return width / 2 - inventoryButtonW / 2;
@@ -20,6 +21,14 @@ function inventoryButtonX() {
 
 function inventoryButtonY() {
     return height - inventoryButtonH - 20;
+}
+
+function closeButtonX() {
+    return panelX + 800 - closeSize - 20;
+}
+
+function closeButtonY() {
+    return panelY + 20;
 }
 
 function loadInventoryImages() {
@@ -51,6 +60,7 @@ function drawInventory() {
     if (selectedItem) {
         image(selectedItem, panelX + boxX, panelY + boxY, boxW, boxH);
     }
+    drawInvCloseButton();
 }
 
 function drawInventoryButton() {
@@ -71,6 +81,22 @@ function drawInventoryButton() {
     pop();
 }
 
+function drawInvCloseButton() {
+    push();
+    fill(200, 200, 200);
+    stroke(150, 50, 50);
+    strokeWeight(3);
+    rect(closeButtonX(), closeButtonY(), closeSize, closeSize, 6);
+    stroke(255);
+    strokeWeight(4);
+    let padding = 10;
+    line(closeButtonX() + padding, closeButtonY() + padding, 
+        closeButtonX() + closeSize - padding, closeButtonY() + closeSize - padding);
+    line(closeButtonX() + closeSize - padding, closeButtonY() + padding,
+        closeButtonX() + padding, closeButtonY() + closeSize - padding);
+    pop();
+}
+
 function inventoryClick() {
     if (!isRunning) return;
     if (mouseX >= inventoryButtonX() && mouseX <= inventoryButtonX() + inventoryButtonW &&
@@ -79,6 +105,11 @@ function inventoryClick() {
             return;
         }
     if (!isInventoryOpen) return;
+    if(mouseX >= closeButtonX() && mouseX <= closeButtonX() + closeSize &&
+        mouseY >= closeButtonY() && mouseY <= closeButtonY() + closeSize) {
+            isInventoryOpen = false;
+            return;
+        }
     let col = Math.floor((mouseX - (panelX + gridX)) / cellW);
     let row = Math.floor((mouseY - (panelY + gridY)) / cellH);
     let index = row * 4 + col;

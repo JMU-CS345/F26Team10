@@ -20,8 +20,10 @@ function keyPressed() {
   }
 
   if (key === 'e' || key === 'E') {
-    isInventoryOpen = !isInventoryOpen;
+    if (isRunning) isInventoryOpen = !isInventoryOpen;
+    return;
   }
+  if (isInventoryOpen) return;
 }
 
 function movementKeyPress(key) {
