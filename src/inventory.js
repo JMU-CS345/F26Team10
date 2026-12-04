@@ -31,9 +31,18 @@ function closeButtonY() {
     return panelY + 20;
 }
 
+function closeInventory() {
+    isInventoryOpen = false;
+}
+
+
 function loadInventoryImages() {
     inventoryBackground = loadImage('src/art/Inventory_Background.png');
+
+    itemImages = [];
+
     let itemFiles = ['Potion.png', 'Sword.png'];
+
     for (let file of itemFiles) {
         itemImages.push(loadImage('src/art/' + file));
     }
@@ -42,20 +51,38 @@ function loadInventoryImages() {
 function drawInventory() {
     if (!isInventoryOpen) return;
     image(inventoryBackground, panelX, panelY, 800, 450);
-    image(player.getSprite(), panelX + 60, panelY + 80, 180, 270);
+
+    let character = characters[player.getClassID()];
+    let sprite;
+
+    switch (player.getDirection()) {
+        case 'down':
+            sprite = character.down;
+            break;
+        case 'up':
+            sprite = character.up;
+            break;
+        case 'left':
+            sprite = character.left;
+            break;
+        case 'right':
+            sprite = character.right;
+            break;
+    }
+
+    image(sprite, panelX + 60, panelY + 80, 180, 270);
 
     for (let i = 0; i < itemImages.length; i++) {
         let x = panelX + gridX + (i % 4) * cellW;
         let y = panelY + gridY + Math.floor(i / 4) * cellH;
         image(itemImages[i], x + 4, y + 4, cellW - 8, cellH - 8);
-        if (itemImages[i] === selectedItem) 
-        {
+        if (itemImages[i] === selectedItem) {
             noFill();
             stroke(255, 215, 0);
-            strokeWeight(3);
+            strokeWeight(1);
             rect(x + 2, y + 2, cellW - 4, cellH - 4);
             noStroke();
-        }    
+        }
     }
     if (selectedItem) {
         image(selectedItem, panelX + boxX, panelY + boxY, boxW, boxH);
@@ -90,7 +117,7 @@ function drawInvCloseButton() {
     stroke(255);
     strokeWeight(4);
     let padding = 10;
-    line(closeButtonX() + padding, closeButtonY() + padding, 
+    line(closeButtonX() + padding, closeButtonY() + padding,
         closeButtonX() + closeSize - padding, closeButtonY() + closeSize - padding);
     line(closeButtonX() + closeSize - padding, closeButtonY() + padding,
         closeButtonX() + padding, closeButtonY() + closeSize - padding);
@@ -101,15 +128,15 @@ function inventoryClick() {
     if (!isRunning) return;
     if (mouseX >= inventoryButtonX() && mouseX <= inventoryButtonX() + inventoryButtonW &&
         mouseY >= inventoryButtonY() && mouseY <= inventoryButtonY() + inventoryButtonH) {
-            isInventoryOpen = !isInventoryOpen;
-            return;
-        }
+        isInventoryOpen = !isInventoryOpen;
+        return;
+    }
     if (!isInventoryOpen) return;
-    if(mouseX >= closeButtonX() && mouseX <= closeButtonX() + closeSize &&
+    if (mouseX >= closeButtonX() && mouseX <= closeButtonX() + closeSize &&
         mouseY >= closeButtonY() && mouseY <= closeButtonY() + closeSize) {
-            isInventoryOpen = false;
-            return;
-        }
+        isInventoryOpen = false;
+        return;
+    }
     let col = Math.floor((mouseX - (panelX + gridX)) / cellW);
     let row = Math.floor((mouseY - (panelY + gridY)) / cellH);
     let index = row * 4 + col;

@@ -9,12 +9,18 @@ class PlayerController {
         this.isAttacking = false;
         this.attackStartTime = 0;
         this.attackDuration = 200;
+        this.lastAttackTime = -Infinity;
     }
 
     move(key) {
-        if (!this.checkCollision(key) || !loaded) {
+        if (!loaded || !isRunning || isSettingsOpen || isInventoryOpen) {
             return;
         }
+
+        if (!this.checkCollision(key)) {
+            return;
+        }
+
         switch (key) {
             case 'a':
                 this.player.setX(this.playerX -= gridDivision)
@@ -98,13 +104,17 @@ class PlayerController {
     attack() {
         let currentTime = millis();
 
+        if (!loaded || !isRunning || isSettingsOpen || isInventoryOpen) {
+            return;
+        }
 
-        if (!loaded || !isRunning || isSettingsOpen) return;
-        if (currentTime - this.lastAttackTime < this.attackCooldown) return;
+        if (currentTime - this.lastAttackTime < this.attackCooldown) {
+            return;
+        }
 
         this.lastAttackTime = currentTime;
         this.isAttacking = true;
-        this.attackStartTime = millis();
+        this.attackStartTime = currentTime;
 
         for (const controller of enemyControllerArray) {
             let enemy = controller.enemy;

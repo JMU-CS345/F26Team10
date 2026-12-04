@@ -17,17 +17,17 @@ function keyPressed() {
     return false;
   }
 
-  let movementKey = movementKeyPress(key);
-
-  if (movementKey !== undefined) {
-    playerController.move(movementKey);
-  }
-
   if (key === 'e' || key === 'E') {
     if (isRunning) isInventoryOpen = !isInventoryOpen;
     return;
   }
   if (isInventoryOpen) return;
+
+  let movementKey = movementKeyPress(key);
+
+  if (movementKey !== undefined) {
+    playerController.move(movementKey);
+  }
 }
 
 function movementKeyPress(key) {
@@ -48,5 +48,6 @@ function movementKeyPress(key) {
 function keyReleased() {
   if (key === ' ') {
     attackKeyHeld = false;
+    playerController.attack()
   }
 }

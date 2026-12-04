@@ -51,7 +51,6 @@ function chooseCharacter(i) {
     spriteHeight = spriteWidth * player.getSprite().height / player.getSprite().width;
 
     createSettingsButton();
-    createInvButton();
     backgroundMusic.loop();
 }
 
@@ -110,20 +109,19 @@ function resetGame() {
     isRunning = false;
     isSelecting = false;
     isSettingsOpen = false;
-    isLoaded = false;
+
+    isInventoryOpen = false;
+    selectedItem = null;
 
     if (settingsButton) {
         settingsButton.remove();
         settingsButton = null;
     }
 
-    // Reset game entities
     initializeGame();
 
-    // Reset timers
     lastDamageTime = -Infinity;
     lastTime = millis();
 
-    // Display the start screen
     showStartScreen();
 }

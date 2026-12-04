@@ -75,13 +75,14 @@ function changeVolume(amount) {
   }
 
 function exitToStart() {
-    closeSettings();
-    closeInventory();
-    inventoryButton.remove();
-    settingsButton.remove();
     isRunning = false;
-    resetGame();
-    button.elt.focus();
+    isSelecting = true;
+    isSettingsOpen = false;
+    isInventoryOpen = false;
+
+    selectedItem = null;
+
+    showStartScreen();
 }
 
 function drawSettings() {
