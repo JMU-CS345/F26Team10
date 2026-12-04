@@ -6,17 +6,17 @@ let player;
 let enemyControllerArray = [];
 
 function showStartScreen() {
-  clear();
-  image(start_background, 0, 0);
-  image(start_logo, 0, 0);
+    clear();
+    image(start_background, 0, 0);
+    image(start_logo, 0, 0);
 
     textSize(70);
     textAlign(CENTER, CENTER);
     fill(255);
 
-  button = createButton('PLAY');
-  button.position(780, 450);
-  button.mouseClicked(startGame);
+    button = createButton('PLAY');
+    button.position(780, 450);
+    button.mouseClicked(startGame);
 }
 
 
@@ -51,7 +51,7 @@ function chooseCharacter(i) {
     spriteHeight = spriteWidth * player.getSprite().height / player.getSprite().width;
 
     createSettingsButton();
-    createInvButton();
+    drawInventoryButton();
     backgroundMusic.loop();
 }
 
@@ -111,6 +111,9 @@ function resetGame() {
         settingsButton = null;
     }
 
+    if (backgroundMusic && backgroundMusic.isPlaying()) {
+        backgroundMusic.stop();
+    }
     // Reset game entities
     initializeGame();
 
