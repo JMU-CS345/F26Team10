@@ -30,6 +30,7 @@ function preload() {
         c.up = loadImage(c.files[2]);
         c.right = loadImage(c.files[3]);
     }
+
   
     wallSprite = loadImage('src/art/Wall_Sprite.png');
     backgroundSprite = loadImage('src/art/Dungeon_Background.png');
@@ -40,7 +41,10 @@ function preload() {
     start_logo = loadImage('src/art/Start_Logo.png');
     play_button = loadImage('src/art/PlayButton.png');
     settings_background = loadImage('src/art/Settings_Background.png');
+    settings_background = loadImage('src/art/Settings_Background.png');
+    loadInventoryImages();
 
     backgroundMusic = loadSound('src/sound/backgroundMusic.mp3');
     dyingSound = loadSound('src/sound/dyingSound.mp3');
+
 }
