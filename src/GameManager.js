@@ -17,10 +17,6 @@ function showStartScreen() {
   button.position(700, 450);
   button.size(200, 200);
   button.style('cursor', 'pointer');
-  button = createButton('PLAY');
-  button.position(780, 450);
-  button = createButton('PLAY');
-  button.position(780, 450);
   button.mouseClicked(startGame);
 }
 
