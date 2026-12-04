@@ -29,7 +29,7 @@ function openSettings() {
   closeButton.size(30, 30);
   closeButton.position(x + w - 50, y - 10);
   closeButton.mouseClicked(closeSettings);
-  
+
   volDown = createButton('▼');
   volDown.size(40, 40);
   volDown.position(720, 340);
@@ -57,8 +57,10 @@ function closeSettings() {
   volDown.remove();
   volUp.remove();
   exitButton.remove();
-  settingsButton.show();
-  settingsButton.elt.focus();
+  if (settingsButton) {
+    settingsButton.show();
+    settingsButton.elt.focus();
+  }
 }
 
 function toggleSettings() {
@@ -70,19 +72,18 @@ function toggleSettings() {
 }
 
 function changeVolume(amount) {
-    volume = constrain(volume + amount, 0, 100);
-    backgroundMusic.setVolume(volume / 100);
-  }
+  volume = constrain(volume + amount, 0, 100);
+  if (backgroundMusic) backgroundMusic.setVolume(volume / 100);
+}
 
 function exitToStart() {
+    closeSettings();
+    closeInventory();
+    inventoryButton.remove();
+    settingsButton.remove();
     isRunning = false;
-    isSelecting = true;
-    isSettingsOpen = false;
-    isInventoryOpen = false;
-
-    selectedItem = null;
-
-    showStartScreen();
+    resetGame();
+    button.elt.focus();
 }
 
 function drawSettings() {
@@ -92,7 +93,7 @@ function drawSettings() {
   fill(255);
   stroke(0);
   strokeWeight(2);
-  image(settings_background, x+10, y-20);
+  image(settings_background, x + 10, y - 20);
 
   fill(255);
   noStroke();
