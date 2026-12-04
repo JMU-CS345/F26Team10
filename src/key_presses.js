@@ -23,10 +23,11 @@ function keyPressed() {
     playerController.move(movementKey);
   }
 
-  if (key === ' ' && !attackKeyHeld) {
-    attackKeyHeld = true;
-    playerController.attack();
+  if (key === 'e' || key === 'E') {
+    if (isRunning) isInventoryOpen = !isInventoryOpen;
+    return;
   }
+  if (isInventoryOpen) return;
 }
 
 function movementKeyPress(key) {
