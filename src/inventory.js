@@ -1,61 +1,55 @@
-let inventoryButton;
-let invCloseButton;
-let isInventoryOpen = false;
+let inventoryBackground;
+let itemImages = [];
+let selectedItem = null;
+const panelX = 0;
+const panelY = 25;
+const gridX = 446;
+const gridY = 98;
+const cellW = 76;
+const cellH = 72;
+const boxX = 288;
+const boxY = 204;
+const boxW = 78;
+const boxH = 76;
 
-const invX = 400;
-const invY = 250;
-const invW = 800;
-const invH = 450;
-
-function createInvButton() {
-    inventoryButton = createButton('INVENTORY');
-    inventoryButton.size(120, 40);
-    inventoryButton.position(mapSize / 2 - 60, height - 60);
-    inventoryButton.mouseClicked(openInventory);
-}
-
-function openInventory() {
-    if (isInventoryOpen || isSettingsOpen) return;
-    isInventoryOpen = true;
-    inventoryButton.hide();
-    invCloseButton = createButton('X');
-    invCloseButton.size(30, 30);
-    invCloseButton.position(invX + invW - 40, invY + 10);
-    invCloseButton.mouseClicked(closeInventory);
-}
-
-function closeInventory() {
-    if (!isInventoryOpen) return;
-    isInventoryOpen = false;
-    invCloseButton.remove();
-    inventoryButton.show();
-}
-
-function toggleInventory() {
-    if (isInventoryOpen) {
-        closeInventory();
-    } else {
-        openInventory();
+function loadInventoryImages() {
+    inventoryBackground = loadImage('src/art/Inventory_Background.png');
+    let itemFiles = ['Potion.png', 'Sword.png'];
+    for (let file of itemFiles) {
+        itemImages.push(loadImage('src/art/' + file));
     }
 }
 
 function drawInventory() {
     if (!isInventoryOpen) return;
-    push();
-    fill(255);
-    stroke(0);
-    strokeWeight(2);
-    rect(invX, invY, invW, invH);
-    line(invX + invW / 2, invY, invX + invW / 2, invY + invH);
-    const invSprite = player.getSprite();
-    const invSpriteW = 200;
-    const invSpriteH = invSpriteW * invSprite.height / invSprite.width;
-    imageMode(CENTER);
-    image(invSprite, invX + invW / 4, invY + invH / 2, invSpriteW, invSpriteH);
-    fill(0);
-    noStroke();
-    textAlign(CENTER, CENTER);
-    textSize(30);
-    text('INVENTORY', invX + (invW * 3) / 4, invY + 40);
-    pop();
+    image(inventoryBackground, panelX, panelY, 800, 450);
+    image(player.getSprite(), panelX + 60, panelY + 80, 180, 270);
+
+    for (let i = 0; i < itemImages.length; i++) {
+        let x = panelX + gridX + (i % 4) * cellW;
+        let y = panelY + gridY + Math.floor(i / 4) * cellH;
+        image(itemImages[i], x + 4, y + 4, cellW - 8, cellH - 8);
+        if (itemImages[i] === selectedItem) 
+        {
+            noFill();
+            stroke(255, 215, 0);
+            strokeWeight(3);
+            rect(x + 2, y + 2, cellW - 4, cellH - 4);
+            noStroke();
+        }    
+    }
+    if (selectedItem) {
+        image(selectedItem, panelX + boxX, panelY + boxY, boxW, boxH);
+    }
 }
+
+function inventoryClick() {
+    if (!isInventoryOpen) return;
+    let col = Math.floor((mouseX - (panelX + gridX)) / cellW);
+    let row = Math.floor((mouseY - (panelY + gridY)) / cellH);
+    let index = row * 4 + col;
+    if (col >= 0 && col < 4 && row >= 0 && row < 4 && index < itemImages.length) {
+        selectedItem = itemImages[index];
+    }
+}
+

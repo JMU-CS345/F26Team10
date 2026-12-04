@@ -18,6 +18,10 @@ function keyPressed() {
   if (movementKey !== undefined) {
     playerController.move(movementKey);
   }
+
+  if (key === 'e' || key === 'E') {
+    isInventoryOpen = !isInventoryOpen;
+  }
 }
 
 function movementKeyPress(key) {
