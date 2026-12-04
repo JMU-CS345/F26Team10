@@ -48,6 +48,7 @@ function draw() {
       }
 
       drawSettings();
+      drawInventoryButton();
       drawInventory();
     }
   }

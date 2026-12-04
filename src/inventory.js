@@ -1,8 +1,8 @@
 let inventoryBackground;
 let itemImages = [];
 let selectedItem = null;
-const panelX = 0;
-const panelY = 25;
+const panelX = 400;
+const panelY = 175;
 const gridX = 446;
 const gridY = 98;
 const cellW = 76;
@@ -11,6 +11,16 @@ const boxX = 288;
 const boxY = 204;
 const boxW = 78;
 const boxH = 76;
+const inventoryButtonW = 80;
+const inventoryButtonH = 80;
+
+function inventoryButtonX() {
+    return width / 2 - inventoryButtonW / 2;
+}
+
+function inventoryButtonY() {
+    return height - inventoryButtonH - 20;
+}
 
 function loadInventoryImages() {
     inventoryBackground = loadImage('src/art/Inventory_Background.png');
@@ -43,7 +53,31 @@ function drawInventory() {
     }
 }
 
+function drawInventoryButton() {
+    push();
+    fill(179, 179, 210);
+    stroke(150, 150, 190);
+    strokeWeight(4);
+    rect(inventoryButtonX(), inventoryButtonY(), inventoryButtonW, inventoryButtonH, 8);
+    noStroke();
+    if (selectedItem) {
+        image(selectedItem, inventoryButtonX() + 6, inventoryButtonY() + 6, inventoryButtonW - 12, inventoryButtonH - 12);
+    } else {
+        fill(255);
+        textAlign(CENTER, CENTER);
+        textSize(16);
+        text('ITEMS', inventoryButtonX() + inventoryButtonW / 2, inventoryButtonY() + inventoryButtonH / 2);
+    }
+    pop();
+}
+
 function inventoryClick() {
+    if (!isRunning) return;
+    if (mouseX >= inventoryButtonX() && mouseX <= inventoryButtonX() + inventoryButtonW &&
+        mouseY >= inventoryButtonY() && mouseY <= inventoryButtonY() + inventoryButtonH) {
+            isInventoryOpen = !isInventoryOpen;
+            return;
+        }
     if (!isInventoryOpen) return;
     let col = Math.floor((mouseX - (panelX + gridX)) / cellW);
     let row = Math.floor((mouseY - (panelY + gridY)) / cellH);
