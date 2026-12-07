@@ -114,6 +114,7 @@ function resetGame() {
     isInventoryOpen = false;
     selectedItem = null;
 
+    closeSettings();
     if (settingsButton) {
         settingsButton.remove();
         settingsButton = null;

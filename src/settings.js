@@ -51,16 +51,31 @@ function openSettings() {
 }
 
 function closeSettings() {
-  if (!isSettingsOpen) return;
-  isSettingsOpen = false;
-  closeButton.remove();
-  volDown.remove();
-  volUp.remove();
-  exitButton.remove();
-  if (settingsButton) {
-    settingsButton.show();
-    settingsButton.elt.focus();
-  }
+    isSettingsOpen = false;
+
+    if (closeButton) {
+        closeButton.remove();
+        closeButton = null;
+    }
+
+    if (volDown) {
+        volDown.remove();
+        volDown = null;
+    }
+
+    if (volUp) {
+        volUp.remove();
+        volUp = null;
+    }
+
+    if (exitButton) {
+        exitButton.remove();
+        exitButton = null;
+    }
+
+    if (settingsButton && isRunning) {
+        settingsButton.show();
+    }
 }
 
 function toggleSettings() {
