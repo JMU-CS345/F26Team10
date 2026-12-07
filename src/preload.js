@@ -5,6 +5,8 @@ let mouseSprite;
 let spiderSprite;
 let snakeSprite;
 let start_logo;
+let attackSprite;
+let deathSprite;
 let play_button;
 let settings_background;
 
@@ -30,7 +32,6 @@ function preload() {
         c.up = loadImage(c.files[2]);
         c.right = loadImage(c.files[3]);
     }
-
   
     wallSprite = loadImage('src/art/Wall_Sprite.png');
     backgroundSprite = loadImage('src/art/Dungeon_Background.png');
@@ -39,8 +40,8 @@ function preload() {
     spiderSprite = loadImage('src/art/Spider.png');
     snakeSprite = loadImage('src/art/Snake.png');
     start_logo = loadImage('src/art/Start_Logo.png');
-    play_button = loadImage('src/art/PlayButton.png');
-    settings_background = loadImage('src/art/Settings_Background.png');
+    attackSprite = loadImage('src/art/Sword_Attack.png');
+    deathSprite = loadImage('src/art/Death.png');
     settings_background = loadImage('src/art/Settings_Background.png');
     loadInventoryImages();
 
