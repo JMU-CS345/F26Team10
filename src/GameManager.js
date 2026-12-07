@@ -3,6 +3,7 @@ let isRunning = false;
 let loaded = false;
 let spriteHeight;
 let player;
+let exitButton2;
 let enemyControllerArray = [];
 
 function showStartScreen() {
@@ -69,7 +70,14 @@ function entitiesAlive() {
 }
 
 function gameOver() {
-    resetGame();
+    image(death_screen, 0, 0);
+
+    if (!exitButton2) {
+        exitButton2 = createButton('RESTART');
+        exitButton2.size(200, 40);
+        exitButton2.position(700, 700);
+        exitButton2.mousePressed(resetGame);
+    }
 }
 
 function initializeGame() {
@@ -119,6 +127,11 @@ function resetGame() {
     if (settingsButton) {
         settingsButton.remove();
         settingsButton = null;
+    }
+
+    if (exitButton2) {
+        exitButton2.remove();
+        exitButton2 = null;
     }
 
     if (backgroundMusic && backgroundMusic.isPlaying()) {
