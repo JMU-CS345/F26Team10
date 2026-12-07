@@ -5,6 +5,7 @@ let volume = 50;
 let volDown;
 let volUp;
 let exitButton;
+let backgroundMusic;
 
 const x = 600;
 const y = 200;
@@ -20,15 +21,15 @@ function createSettingsButton() {
 }
 
 function openSettings() {
-  if (isSettingsOpen) return;
+  if (isSettingsOpen || isInventoryOpen) return;
   isSettingsOpen = true;
   settingsButton.hide();
 
   closeButton = createButton('X');
   closeButton.size(30, 30);
-  closeButton.position(x + w - 40, y + 10);
+  closeButton.position(x + w - 50, y - 10);
   closeButton.mouseClicked(closeSettings);
-  
+
   volDown = createButton('▼');
   volDown.size(40, 40);
   volDown.position(720, 340);
@@ -50,14 +51,31 @@ function openSettings() {
 }
 
 function closeSettings() {
-  if (!isSettingsOpen) return;
-  isSettingsOpen = false;
-  closeButton.remove();
-  volDown.remove();
-  volUp.remove();
-  exitButton.remove();
-  settingsButton.show();
-  settingsButton.elt.focus();
+    isSettingsOpen = false;
+
+    if (closeButton) {
+        closeButton.remove();
+        closeButton = null;
+    }
+
+    if (volDown) {
+        volDown.remove();
+        volDown = null;
+    }
+
+    if (volUp) {
+        volUp.remove();
+        volUp = null;
+    }
+
+    if (exitButton) {
+        exitButton.remove();
+        exitButton = null;
+    }
+
+    if (settingsButton && isRunning) {
+        settingsButton.show();
+    }
 }
 
 function toggleSettings() {
@@ -69,15 +87,30 @@ function toggleSettings() {
 }
 
 function changeVolume(amount) {
-    volume = constrain(volume + amount, 0, 100);
+  volume = constrain(volume + amount, 0, 100);
+  if (backgroundMusic) backgroundMusic.setVolume(volume / 100);
 }
 
 function exitToStart() {
-    closeSettings();
+  isRunning = false;
+  isSelecting = true;
+  isSettingsOpen = false;
+  isInventoryOpen = false;
+
+  selectedItem = null;
+
+  showStartScreen();
+  if (isSettingsOpen) closeSettings();
+  isInventoryOpen = false;
+  selectedItem = null;
+
+  if (settingsButton) {
     settingsButton.remove();
-    isRunning = false;
-    showStartScreen();
-    button.elt.focus();
+    settingsButton = null;
+  }
+
+  resetGame();
+  if (button) button.elt.focus();
 }
 
 function drawSettings() {
@@ -87,9 +120,9 @@ function drawSettings() {
   fill(255);
   stroke(0);
   strokeWeight(2);
-  rect(x, y, w, h);
+  image(settings_background, x + 10, y - 20);
 
-  fill(0);
+  fill(255);
   noStroke();
   textAlign(CENTER, CENTER);
   textSize(30);

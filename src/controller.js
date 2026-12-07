@@ -4,12 +4,23 @@ class PlayerController {
         this.playerX = player.getX();
         this.playerY = player.getY();
         this.class = player.getClassID();
+        this.attackCooldown = 700;
+
+        this.isAttacking = false;
+        this.attackStartTime = 0;
+        this.attackDuration = 200;
+        this.lastAttackTime = -Infinity;
     }
 
     move(key) {
-        if (!this.checkCollision(key) || !loaded) {
+        if (!loaded || !isRunning || isSettingsOpen || isInventoryOpen) {
             return;
         }
+
+        if (!this.checkCollision(key)) {
+            return;
+        }
+
         switch (key) {
             case 'a':
                 this.player.setX(this.playerX -= gridDivision)
@@ -44,10 +55,10 @@ class PlayerController {
                 return this.playerX - gridDivision > 0 && !this.wallCollision('a');
 
             case 'd':
-                return this.playerX + gridDivision < mapSize && !this.wallCollision('d');
+                return this.playerX + gridDivision < mapSize - 50 && !this.wallCollision('d');
 
             case 's':
-                return this.playerY + gridDivision < mapSize && !this.wallCollision('s');
+                return this.playerY + gridDivision < (mapSize / 2) - 50 && !this.wallCollision('s');
 
             case 'w':
                 return this.playerY - gridDivision > 0 && !this.wallCollision('w');
@@ -88,5 +99,346 @@ class PlayerController {
             }
         }
         return false;
+    }
+
+    attack() {
+        let currentTime = millis();
+
+        if (!loaded || !isRunning || isSettingsOpen || isInventoryOpen) {
+            return;
+        }
+
+        if (currentTime - this.lastAttackTime < this.attackCooldown) {
+            return;
+        }
+
+        this.lastAttackTime = currentTime;
+        this.isAttacking = true;
+        this.attackStartTime = currentTime;
+
+        for (const controller of enemyControllerArray) {
+            let enemy = controller.enemy;
+
+            if (!enemy.isAlive()) continue;
+
+            if (this.isEnemyInAttackRange(enemy)) {
+                enemy.takeDamage(this.player.getDamage());
+
+                if (enemy.isAlive()) {
+                    controller.stun(1000);
+                    controller.knockback(this.player.getDirection());
+                }
+            }
+        }
+    }
+
+    isEnemyInAttackRange(enemy) {
+        let dx = enemy.getX() - this.player.getX();
+        let dy = enemy.getY() - this.player.getY();
+
+        switch (this.player.getDirection()) {
+            case Direction.UP:
+                return dy === -gridDivision &&
+                    Math.abs(dx) <= gridDivision;
+
+            case Direction.DOWN:
+                return dy === gridDivision &&
+                    Math.abs(dx) <= gridDivision;
+
+            case Direction.LEFT:
+                return dx === -gridDivision &&
+                    Math.abs(dy) <= gridDivision;
+
+            case Direction.RIGHT:
+                return dx === gridDivision &&
+                    Math.abs(dy) <= gridDivision;
+
+            default:
+                return false;
+        }
+    }
+
+    drawAttack() {
+        if (!this.isAttacking) return;
+
+        if (millis() - this.attackStartTime > this.attackDuration) {
+            this.isAttacking = false;
+            return;
+        }
+
+        push();
+
+        translate(
+            this.player.getX() + playerSize / 2,
+            this.player.getY() + playerSize / 2
+        );
+
+        let angle = 0;
+
+        switch (this.player.getDirection()) {
+            case Direction.UP:
+                angle = -HALF_PI;
+                break;
+
+            case Direction.DOWN:
+                angle = HALF_PI;
+                break;
+
+            case Direction.LEFT:
+                angle = PI;
+                break;
+
+            case Direction.RIGHT:
+                angle = 0;
+                break;
+        }
+
+        rotate(angle);
+
+        imageMode(CENTER);
+        image(attackSprite, playerSize, 0, 50, 50);
+
+        pop();
+        imageMode(CORNER);
+    }
+}
+
+class EnemyController {
+    constructor(enemy, player) {
+        this.enemy = enemy;
+        this.player = player;
+        this.enemyX = enemy.getX();
+        this.enemyY = enemy.getY();
+
+        this.stunnedUntil = 0;
+    }
+
+    move() {
+        if (!loaded || !this.enemy.isAlive()) return;
+
+        if (millis() < this.stunnedUntil) {
+            return;
+        }
+
+        switch (this.enemy.getType()) {
+            case EnemyType.MOUSE:
+                this.moveMouse();
+                break;
+            case EnemyType.SPIDER:
+                this.moveSpider();
+                break;
+            case EnemyType.SNAKE:
+                this.moveSnake();
+                break;
+        }
+    }
+
+    moveInDirection(direction) {
+        switch (direction) {
+            case Direction.UP:
+                this.enemyY -= gridDivision;
+                break;
+
+            case Direction.DOWN:
+                this.enemyY += gridDivision;
+                break;
+
+            case Direction.LEFT:
+                this.enemyX -= gridDivision;
+                break;
+
+            case Direction.RIGHT:
+                this.enemyX += gridDivision;
+                break;
+        }
+
+        this.enemy.setX(this.enemyX);
+        this.enemy.setY(this.enemyY);
+    }
+
+    moveMouse() {
+        let directions = Object.values(Direction);
+        let availableDirections = [];
+
+        // Find every direction the mouse can legally move
+        for (let direction of directions) {
+            if (this.checkCollision(direction)) {
+                availableDirections.push(direction);
+            }
+        }
+
+        // If no directions are available, the mouse cannot move
+        if (availableDirections.length === 0) {
+            return;
+        }
+
+        // Randomly choose from the available directions
+        let randomIndex = Math.floor(Math.random() * availableDirections.length);
+
+        let chosenDirection = availableDirections[randomIndex];
+
+        this.moveInDirection(chosenDirection);
+    }
+
+    moveSpider() {
+        let directions = [];
+
+        let dx = this.player.getX() - this.enemyX;
+        let dy = this.player.getY() - this.enemyY;
+
+        if (dx < 0) directions.push(Direction.LEFT);
+        if (dx > 0) directions.push(Direction.RIGHT);
+        if (dy < 0) directions.push(Direction.UP);
+        if (dy > 0) directions.push(Direction.DOWN);
+
+        // Try the available directions in random order.
+        directions.sort(() => Math.random() - 0.5);
+
+        for (let direction of directions) {
+            if (this.checkCollision(direction)) {
+                this.moveInDirection(direction);
+                return;
+            }
+        }
+    }
+
+    moveSnake() {
+        // Predict where the player is heading
+        let targetX = this.player.getX();
+        let targetY = this.player.getY();
+
+        switch (this.player.getDirection()) {
+            case Direction.UP:
+                targetY -= gridDivision;
+                break;
+            case Direction.DOWN:
+                targetY += gridDivision;
+                break;
+            case Direction.LEFT:
+                targetX -= gridDivision;
+                break;
+            case Direction.RIGHT:
+                targetX += gridDivision;
+                break;
+        }
+
+        // Determine which directions move closer to the target
+        let directions = Object.values(Direction);
+
+        directions.sort((a, b) => {
+            return this.getDistance(a, targetX, targetY) - this.getDistance(b, targetX, targetY);
+        });
+
+        // Move in the best available direction
+        for (let direction of directions) {
+            if (this.checkCollision(direction)) {
+                this.moveInDirection(direction);
+                return;
+            }
+        }
+    }
+
+    getDistance(direction, targetX, targetY) {
+        let nextX = this.enemyX;
+        let nextY = this.enemyY;
+
+        switch (direction) {
+            case Direction.UP:
+                nextY -= gridDivision;
+                break;
+            case Direction.DOWN:
+                nextY += gridDivision;
+                break;
+            case Direction.LEFT:
+                nextX -= gridDivision;
+                break;
+            case Direction.RIGHT:
+                nextX += gridDivision;
+                break;
+        }
+
+        // Manhattan distance
+        return Math.abs(targetX - nextX) +
+            Math.abs(targetY - nextY);
+    }
+
+    checkCollision(direction) {
+        switch (direction) {
+            case Direction.LEFT:
+                return this.enemyX - gridDivision > 0 && !this.wallEnemyCollision(Direction.LEFT);
+
+            case Direction.RIGHT:
+                return this.enemyX + gridDivision < mapSize - 50 && !this.wallEnemyCollision(Direction.RIGHT);
+
+            case Direction.DOWN:
+                return this.enemyY + gridDivision < (mapSize / 2) - 50 && !this.wallEnemyCollision(Direction.DOWN);
+
+            case Direction.UP:
+                return this.enemyY - gridDivision > 0 && !this.wallEnemyCollision(Direction.UP);
+
+            default:
+                return false;
+        }
+    }
+
+    wallEnemyCollision(direction) {
+        let nextX = this.enemyX;
+        let nextY = this.enemyY;
+
+        switch (direction) {
+            case Direction.LEFT:
+                nextX -= gridDivision;
+                break;
+
+            case Direction.RIGHT:
+                nextX += gridDivision;
+                break;
+
+            case Direction.DOWN:
+                nextY += gridDivision;
+                break;
+
+            case Direction.UP:
+                nextY -= gridDivision;
+                break;
+
+            default:
+                return false;
+        }
+
+        for (let wall of wallArray) {
+            if (wall.getX() === nextX && wall.getY() === nextY) {
+                return true;
+            }
+        }
+
+        for (let enemy of enemyArray) {
+            if (enemy.getX() === nextX && enemy.getY() === nextY) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    stun(duration) {
+        this.stunnedUntil = millis() + duration;
+    }
+
+    knockback(direction) {
+        if (!this.checkCollision(direction)) {
+            return;
+        }
+
+        this.moveInDirection(direction);
+    }
+
+    isStunned() {
+        return millis() < this.stunnedUntil;
+    }
+
+    shouldFlash() {
+        if (!this.isStunned()) return false;
+
+        return Math.floor(millis() / 100) % 2 === 0;
     }
 }
