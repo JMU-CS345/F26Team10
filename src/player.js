@@ -3,9 +3,11 @@ class Player extends Entity {
         super(x, y, characters[0].down);
 
         this.class = 0;
-        this.health = health;
+        this.maxHealth = 6;
+        this.health = Math.min(health, this.maxHealth);
         this.damage = 1;
-        this.mana = mana;
+        this.maxMana = 6;
+        this.mana = Math.min(mana, this.maxMana);
         this.inventory = new Array(16).fill(null);
     }
 
@@ -22,7 +24,11 @@ class Player extends Entity {
     }
 
     setHealth(health) {
-        this.health = health;
+        this.health = Math.max(0, Math.min(health, this.maxHealth));
+    }
+
+    takeDamage(amount) {
+        this.setHealth(this.health - amount);
     }
 
     getMana() {
@@ -30,8 +36,11 @@ class Player extends Entity {
     }
 
     setMana(mana) {
-        if (mana < 0) this.mana = Math.abs(mana);
-        else this.mana = mana;
+        this.mana = Math.max(0, Math.min(mana, maxMana));
+    }
+
+    useMana(amount) {
+        this.setMana(this.mana - amount);
     }
 
     getInventory() {

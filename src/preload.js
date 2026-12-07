@@ -9,6 +9,8 @@ let attackSprite;
 let deathSprite;
 let play_button;
 let settings_background;
+let heartImages = {};
+let starImages = {};
 
 const characters = [
     {
@@ -32,6 +34,13 @@ function preload() {
         c.up = loadImage(c.files[2]);
         c.right = loadImage(c.files[3]);
     }
+
+    heartImages.empty = loadImage('src/art/Empty_Heart.png');
+    heartImages.half = loadImage('src/art/Half_Heart.png');
+    heartImages.full = loadImage('src/art/Full_Heart.png');
+    starImages.empty = loadImage('src/art/Empty_Star.png');
+    starImages.half = loadImage('src/art/Half_Star.png');
+    starImages.full = loadImage('src/art/Full_Star.png');
   
     wallSprite = loadImage('src/art/Wall_Sprite.png');
     backgroundSprite = loadImage('src/art/Dungeon_Background.png');

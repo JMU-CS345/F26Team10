@@ -74,7 +74,7 @@ function gameOver() {
 
 function initializeGame() {
     // Create player
-    player = new Player(400, 400, 5, 10);
+    player = new Player(400, 400, 6, 6);
     playerController = new PlayerController(player);
 
     // Create walls
