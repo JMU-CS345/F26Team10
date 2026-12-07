@@ -47,5 +47,5 @@ function preload() {
 
     backgroundMusic = loadSound('src/sound/backgroundMusic.mp3');
     dyingSound = loadSound('src/sound/dyingSound.mp3');
-
+    swordSound = loadSound('src/sound/swordSound.mp3');
 }
