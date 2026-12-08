@@ -6,7 +6,7 @@ class Player extends Entity {
         this.maxHealth = 6;
         this.health = Math.min(health, this.maxHealth);
         this.damage = 1;
-        this.maxMana = 6;
+        this.maxMana = 10;
         this.mana = Math.min(mana, this.maxMana);
         this.inventory = new Array(16).fill(null);
     }

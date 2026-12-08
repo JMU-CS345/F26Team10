@@ -56,8 +56,8 @@ function draw() {
       drawSettings();
       drawInventoryButton();
       drawInventory();
-      drawHearts(player);
       drawStars(player);
+      drawHearts(player);
     }
   }
 }
@@ -207,7 +207,7 @@ function drawHearts(player) {
     const image_ = remaining >= 2 ? heartImages.full
       : remaining === 1 ? heartImages.half
         : heartImages.empty;
-    image(image_, 10 + i * (size + 4), 10, size, size);
+    image(image_, 10 + i * (size + 4), 60, size, size);
   }
 }
 
@@ -218,6 +218,6 @@ function drawStars(player) {
     const image_ = remaining >= 2 ? starImages.full
       : remaining === 1 ? starImages.half
         : starImages.empty;
-    image(image_, 10 + i * (size + 4), 50, size, size);
+    image(image_, 10 + i * (size + 4), 10, size, size);
   }
 }
