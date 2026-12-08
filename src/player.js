@@ -36,7 +36,7 @@ class Player extends Entity {
     }
 
     setMana(mana) {
-        this.mana = Math.max(0, Math.min(mana, maxMana));
+        this.mana = Math.max(0, Math.min(mana, this.maxMana));
     }
 
     useMana(amount) {
