@@ -104,18 +104,16 @@ class PlayerController {
     attack() {
         let currentTime = millis();
 
-        if (!loaded || !isRunning || isSettingsOpen || isInventoryOpen) {
-            return;
-        }
+        if (!loaded || !isRunning || isSettingsOpen || isInventoryOpen) return;
 
-        if (currentTime - this.lastAttackTime < this.attackCooldown) {
-            return;
-        }
+        if (currentTime - this.lastAttackTime < this.attackCooldown) return;
 
         this.lastAttackTime = currentTime;
+
         this.isAttacking = true;
         this.attackStartTime = currentTime;
 
+        // Attack enemies
         for (const controller of enemyControllerArray) {
             let enemy = controller.enemy;
 
@@ -128,6 +126,15 @@ class PlayerController {
                     controller.stun(1000);
                     controller.knockback(this.player.getDirection());
                 }
+            }
+        }
+
+        // Attack walls
+        for (const wall of wallArray) {
+            if (!wall.isAlive()) continue;
+
+            if (this.isEnemyInAttackRange(wall)) {
+                wall.takeDamage(this.player.getDamage());
             }
         }
     }
