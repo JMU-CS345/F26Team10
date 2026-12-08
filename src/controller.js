@@ -115,6 +115,9 @@ class PlayerController {
         this.lastAttackTime = currentTime;
         this.isAttacking = true;
         this.attackStartTime = currentTime;
+        console.log(swordSound);
+        swordSound.setVolume(6);
+        swordSound.play();
 
         for (const controller of enemyControllerArray) {
             let enemy = controller.enemy;
@@ -194,7 +197,6 @@ class PlayerController {
         }
 
         rotate(angle);
-
         imageMode(CENTER);
         image(attackSprite, playerSize, 0, 50, 50);
 
