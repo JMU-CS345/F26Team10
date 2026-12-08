@@ -13,6 +13,9 @@ let settings_background;
 let death_screen;
 let door;
 
+let heartImages = {};
+let starImages = {};
+
 const characters = [
     {
         name: 'Fire',
