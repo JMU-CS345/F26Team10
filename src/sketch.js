@@ -56,6 +56,8 @@ function draw() {
       drawSettings();
       drawInventoryButton();
       drawInventory();
+      drawHearts(player);
+      drawStars(player);
     }
   }
 }
@@ -196,4 +198,26 @@ function enemyCollision() {
 
 function mouseClicked() {
   inventoryClick();
+}
+
+function drawHearts(player) {
+  const size = 24;
+  for (let i = 0; i < player.maxHealth / 2; i++) {
+    const remaining = player.getHealth() - i * 2;
+    const image_ = remaining >= 2 ? heartImages.full
+      : remaining === 1 ? heartImages.half
+        : heartImages.empty;
+    image(image_, 10 + i * (size + 4), 10, size, size);
+  }
+}
+
+function drawStars(player) {
+  const size = 24;
+  for (let i = 0; i < player.maxMana / 2; i++) {
+    const remaining = player.getMana() - i * 2;
+    const image_ = remaining >= 2 ? starImages.full
+      : remaining === 1 ? starImages.half
+        : starImages.empty;
+    image(image_, 10 + i * (size + 4), 50, size, size);
+  }
 }
