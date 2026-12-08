@@ -9,6 +9,7 @@ let attackSprite;
 let deathSprite;
 let play_button;
 let settings_background;
+let door;
 
 const characters = [
     {
@@ -43,6 +44,7 @@ function preload() {
     attackSprite = loadImage('src/art/Sword_Attack.png');
     deathSprite = loadImage('src/art/Death.png');
     settings_background = loadImage('src/art/Settings_Background.png');
+    doorSprite = loadImage('src/art/Door.png');
     loadInventoryImages();
 
     backgroundMusic = loadSound('src/sound/backgroundMusic.mp3');
