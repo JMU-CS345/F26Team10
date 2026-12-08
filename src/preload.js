@@ -10,8 +10,7 @@ let potionUseSprite;
 let deathSprite;
 let play_button;
 let settings_background;
-let heartImages = {};
-let starImages = {};
+let death_screen;
 
 const characters = [
     {
@@ -54,6 +53,7 @@ function preload() {
     potionUseSprite = loadImage('src/art/Potion_Use.png');
     deathSprite = loadImage('src/art/Death.png');
     settings_background = loadImage('src/art/Settings_Background.png');
+    death_screen = loadImage('src/art/Death_Screen.png');
     loadInventoryImages();
 
     backgroundMusic = loadSound('src/sound/backgroundMusic.mp3');
