@@ -6,9 +6,11 @@ let spiderSprite;
 let snakeSprite;
 let start_logo;
 let attackSprite;
+let potionUseSprite;
 let deathSprite;
 let play_button;
 let settings_background;
+let death_screen;
 let door;
 
 const characters = [
@@ -33,6 +35,13 @@ function preload() {
         c.up = loadImage(c.files[2]);
         c.right = loadImage(c.files[3]);
     }
+
+    heartImages.empty = loadImage('src/art/Empty_Heart.png');
+    heartImages.half = loadImage('src/art/Half_Heart.png');
+    heartImages.full = loadImage('src/art/Full_Heart.png');
+    starImages.empty = loadImage('src/art/Empty_Star.png');
+    starImages.half = loadImage('src/art/Half_Star.png');
+    starImages.full = loadImage('src/art/Full_Star.png');
   
     wallSprite = loadImage('src/art/Wall_Sprite.png');
     backgroundSprite = loadImage('src/art/Dungeon_Background.png');
@@ -42,12 +51,18 @@ function preload() {
     snakeSprite = loadImage('src/art/Snake.png');
     start_logo = loadImage('src/art/Start_Logo.png');
     attackSprite = loadImage('src/art/Sword_Attack.png');
+    potionUseSprite = loadImage('src/art/Potion_Use.png');
     deathSprite = loadImage('src/art/Death.png');
     settings_background = loadImage('src/art/Settings_Background.png');
+    death_screen = loadImage('src/art/Death_Screen.png');
     doorSprite = loadImage('src/art/Door.png');
     loadInventoryImages();
 
     backgroundMusic = loadSound('src/sound/backgroundMusic.mp3');
     dyingSound = loadSound('src/sound/dyingSound.mp3');
-
+    swordSound = loadSound('src/sound/swordSound.mp3');
+    enemySlash = loadSound('src/sound/enemySlash.mp3');
+    enemyDeath = loadSound('src/sound/enemyDeath.mp3');
+    potionSound = loadSound('src/sound/potionSound.mp3');
+    potionHitSound = loadSound('src/sound/potionHitSound.mp3');
 }

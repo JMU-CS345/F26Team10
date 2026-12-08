@@ -113,6 +113,9 @@ class PlayerController {
         this.isAttacking = true;
         this.attackStartTime = currentTime;
 
+        let hitEnemy = false;
+        let killedEnemy = false;
+
         // Attack enemies
         for (const controller of enemyControllerArray) {
             let enemy = controller.enemy;
@@ -120,14 +123,31 @@ class PlayerController {
             if (!enemy.isAlive()) continue;
 
             if (this.isEnemyInAttackRange(enemy)) {
+                hitEnemy = true;
                 enemy.takeDamage(this.player.getDamage());
 
                 if (enemy.isAlive()) {
                     controller.stun(1000);
                     controller.knockback(this.player.getDirection());
+                } else {
+                    killedEnemy = true;
                 }
             }
         }
+        const usingPotion = selectedItem === itemImages[0];
+
+        let attackSound;
+        if (killedEnemy) {
+            attackSound = enemyDeath;
+        } else if (hitEnemy) {
+            attackSound = usingPotion ?
+                potionHitSound :
+                enemySlash;
+        } else {
+            attackSound = usingPotion ? potionSound : swordSound;
+        }
+        attackSound.setVolume(6);
+        attackSound.play();
 
         // Attack walls
         for (const wall of wallArray) {
@@ -173,40 +193,41 @@ class PlayerController {
             return;
         }
 
-        push();
-
-        translate(
-            this.player.getX() + playerSize / 2,
-            this.player.getY() + playerSize / 2
-        );
+        const weaponSprite = selectedItem === itemImages[0] ? potionUseSprite : attackSprite;
 
         let angle = 0;
+        let offsetX = 0;
+        let offsetY = 0;
 
         switch (this.player.getDirection()) {
             case Direction.UP:
-                angle = -HALF_PI;
+                offsetY = -playerSize;
                 break;
 
             case Direction.DOWN:
-                angle = HALF_PI;
-                break;
-
-            case Direction.LEFT:
+                offsetY = playerSize;
                 angle = PI;
                 break;
 
+            case Direction.LEFT:
+                offsetX = -playerSize;
+                break;
+
             case Direction.RIGHT:
-                angle = 0;
+                offsetX = playerSize;
                 break;
         }
 
-        rotate(angle);
-
+        push();
         imageMode(CENTER);
-        image(attackSprite, playerSize, 0, 50, 50);
-
+        translate(
+            this.player.getX() + playerSize / 2 + offsetX,
+            this.player.getY() + playerSize / 2 + offsetY
+        );
+        rotate(angle);
+        if (this.player.getDirection() === Direction.LEFT) scale(-1, 1);
+        image(weaponSprite, 0, 0, 50, 50);
         pop();
-        imageMode(CORNER);
     }
 }
 
