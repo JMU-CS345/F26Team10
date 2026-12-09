@@ -11,6 +11,8 @@ let deathSprite;
 let play_button;
 let settings_background;
 let death_screen;
+let heartImages = {};
+let starImages = {};
 
 const characters = [
     {
