@@ -82,8 +82,10 @@ function gameOver() {
 
 function initializeGame() {
     // Create player
-    player = new Player(400, 400, 6, 10);
+    player = new Player(50, 400, 6, 10);
     playerController = new PlayerController(player);
+
+    door = new Door(50, 400)
 
     // Create walls
     wallArray = [];

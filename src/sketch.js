@@ -41,8 +41,9 @@ function draw() {
       drawBackground();
       drawGrid();
       drawPlayer();
-      playerController.drawAttack();
       drawWalls();
+      playerController.drawAttack();
+      drawDoor();
 
       entitiesAlive();
       drawEnemies();
@@ -220,4 +221,8 @@ function drawStars(player) {
         : starImages.empty;
     image(image_, 10 + i * (size + 4), 50, size, size);
   }
+}
+
+function drawDoor() {
+  image(doorSprite, 2, 362);
 }
