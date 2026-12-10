@@ -164,3 +164,12 @@ function areaTransition() {
         playerController.setPosition(50, 350);
     }
 }
+function updateDoorState() {
+    if (currentArea !== 'dungeon') return;
+
+    // Check whether any enemies are still alive
+    let enemiesRemaining = enemyArray.some(enemy => enemy.isAlive());
+
+    // Door opens when no enemies remain
+    door.setOpen(!enemiesRemaining);
+}

@@ -43,7 +43,14 @@ function draw() {
       drawPlayer();
       drawWalls();
       playerController.drawAttack();
-      drawDoor();
+
+      if (currentArea === 'dungeon') {
+        updateDoorState();
+      }
+
+      if (door.getOpen()) {
+        drawDoor();
+      }
 
       entitiesAlive();
       drawEnemies();
@@ -225,12 +232,15 @@ function drawStars(player) {
 }
 
 function drawDoor() {
+  if (currentArea === 'dungeon') {
+    updateDoorState();
+  }
   push();
 
   translate(1598, 312);
   scale(-1, 1);
 
-  image(doorSprite, 0, 0);
+  image(door.getSprite(), 0, 0);
 
   pop();
 }

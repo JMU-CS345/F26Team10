@@ -37,6 +37,9 @@ class PlayerController {
                 let nextX = this.playerX + gridDivision;
                 let nextY = this.playerY;
                 if (nextX === door.getX() + 50 && nextY === door.getY()) {
+                    if (!door.getOpen()) {
+                        return;
+                    }
                     areaTransition();
                     this.playerX = this.player.getX();
                     this.playerY = this.player.getY();
