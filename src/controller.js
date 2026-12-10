@@ -17,7 +17,11 @@ class PlayerController {
             return;
         }
 
-        if (!this.checkCollision(key)) {
+        // Calculate the next tile to the right, used for entering door
+        let nextX = this.playerX + gridDivision;
+        let nextY = this.playerY;
+
+        if (!this.checkCollision(key) && nextX !== door.getX() + 50 && nextY !== door.getY()) {
             return;
         }
 
@@ -29,10 +33,17 @@ class PlayerController {
                 this.player.setSprite(characters[this.class].files[1]);
                 break;
             case 'd':
+                this.player.setDirection('right');
+                this.player.setSprite(characters[this.class].files[3]);
+                // Check whether the player is entering the door
+                if (nextX === door.getX() + 50 && nextY === door.getY()) {
+                    areaTransition();
+                    this.playerX = this.player.getX();
+                    this.playerY = this.player.getY();
+                    return;
+                }
                 this.player.setX(this.playerX += gridDivision)
                 this.playerX = this.player.getX();
-                this.player.setDirection('right')
-                this.player.setSprite(characters[this.class].files[3]);
                 break;
             case 's':
                 this.player.setY(this.playerY += gridDivision)
@@ -55,7 +66,7 @@ class PlayerController {
                 return this.playerX - gridDivision > 0 && !this.wallCollision('a');
 
             case 'd':
-                return this.playerX + gridDivision < mapSize - 50 && !this.wallCollision('d');
+                return this.playerX + gridDivision < mapSize - 50 && !this.wallCollision('d') && !canEnterDoor();
 
             case 's':
                 return this.playerY + gridDivision < (mapSize / 2) - 50 && !this.wallCollision('s');

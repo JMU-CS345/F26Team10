@@ -4,7 +4,11 @@ class Door extends Entity {
         this.open = true;
     }
 
-    playerEntered(player) {
-        return (player.getX() === this.x && player.getY() === this.y);
+    getOpen() {
+        return this.open;
+    }
+
+    setOpen(bool) {
+        this.open = bool;
     }
 }

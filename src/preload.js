@@ -1,5 +1,4 @@
 let wallSprite;
-let backgroundSprite;
 let start_background;
 let mouseSprite;
 let spiderSprite;
@@ -11,8 +10,8 @@ let deathSprite;
 let play_button;
 let settings_background;
 let death_screen;
-let door;
-
+let doorSprite;
+let backgroundSprite = {};
 let heartImages = {};
 let starImages = {};
 
@@ -47,7 +46,8 @@ function preload() {
     starImages.full = loadImage('src/art/Full_Star.png');
   
     wallSprite = loadImage('src/art/Wall_Sprite.png');
-    backgroundSprite = loadImage('src/art/Dungeon_Background.png');
+    backgroundSprite.dungeon = loadImage('src/art/Dungeon_Background.png');
+    backgroundSprite.safe = loadImage('src/art/Safe_Background.png');
     start_background = loadImage('src/art/Start_Background.png');
     mouseSprite = loadImage('src/art/Mouse.png');
     spiderSprite = loadImage('src/art/Spider.png');

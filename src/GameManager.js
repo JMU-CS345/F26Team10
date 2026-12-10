@@ -4,21 +4,25 @@ let loaded = false;
 let spriteHeight;
 let player;
 let exitButton2;
-let enemyControllerArray = [];
+let currentArea;
+let door;
+let enemyArray;
+let enemyControllerArray;
+let wallArray;
 
 function showStartScreen() {
     clear();
     image(start_background, 0, 0);
     image(start_logo, 0, 0);
 
-  textSize(70);
-  textAlign(CENTER, CENTER);
-  fill(255);
-  button = createImg('src/art/PlayButton.png', 'Play');
-  button.position(700, 450);
-  button.size(200, 200);
-  button.style('cursor', 'pointer');
-  button.mouseClicked(startGame);
+    textSize(70);
+    textAlign(CENTER, CENTER);
+    fill(255);
+    button = createImg('src/art/PlayButton.png', 'Play');
+    button.position(700, 450);
+    button.size(200, 200);
+    button.style('cursor', 'pointer');
+    button.mouseClicked(startGame);
 }
 
 
@@ -81,36 +85,20 @@ function gameOver() {
 }
 
 function initializeGame() {
+    currentArea = 'safe';
+
     // Create player
-    player = new Player(50, 400, 6, 10);
+    player = new Player(50, 350, 6, 10);
     playerController = new PlayerController(player);
 
-    door = new Door(50, 400)
+    door = new Door(1500, 350);
 
     // Create walls
     wallArray = [];
-    for (let i = 0; i < 5; i++) {
-        wallArray.push(new Wall(50 * i, 50 * i));
-    }
 
     // Create enemies and their controllers
     enemyArray = [];
     enemyControllerArray = [];
-
-    let enemyTypes = Object.values(EnemyType);
-
-    for (let i = 0; i < 3; i++) {
-        let enemy = new Enemy(
-            50 + (50 * i),
-            100 + (50 * i),
-            enemyTypes[i]
-        );
-
-        enemyArray.push(enemy);
-        enemyControllerArray.push(
-            new EnemyController(enemy, player)
-        );
-    }
 
     // Reset timers
     lastDamageTime = -Infinity;
@@ -146,4 +134,23 @@ function resetGame() {
     lastTime = millis();
 
     showStartScreen();
+}
+
+function canEnterDoor() {
+    return player.getX() === door.getX() && player.getY() === door.getY();
+}
+
+function areaTransition() {
+    if (currentArea === 'safe') {
+        currentArea = 'dungeon';
+        player.setX(50);
+        player.setY(350);
+
+    }
+    else if (currentArea === 'dungeon') {
+        currentArea = 'safe';
+        player.setX(50);
+        player.setY(350);
+
+    }
 }

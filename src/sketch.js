@@ -135,7 +135,8 @@ function drawWalls() {
 }
 
 function drawBackground() {
-  image(backgroundSprite, 0, 0);
+  if (currentArea === 'safe') image(backgroundSprite.safe, 0, 0);
+  else if (currentArea === 'dungeon') image(backgroundSprite.dungeon, 0, 0);
 }
 
 function drawEnemies() {
@@ -224,5 +225,12 @@ function drawStars(player) {
 }
 
 function drawDoor() {
-  image(doorSprite, 2, 362);
+  push();
+
+  translate(1598, 312);
+  scale(-1, 1);
+
+  image(doorSprite, 0, 0);
+
+  pop();
 }
