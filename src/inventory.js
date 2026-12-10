@@ -1,5 +1,6 @@
 let inventoryBackground;
 let itemImages = [];
+let attackImages = [];
 let selectedItem = null;
 const panelX = 400;
 const panelY = 175;
@@ -14,6 +15,24 @@ const boxH = 76;
 const inventoryButtonW = 80;
 const inventoryButtonH = 80;
 const closeSize = 36;
+const items = [
+    { file: 'Pink_Potion.png', attack: 'Pink_Potion_A.png', type: 'potion' },
+    { file: 'Red_Potion.png', attack: 'Red_Potion_A.png', type: 'potion' },
+    { file: 'Orange_Potion.png', attack: 'Orange_Potion_A.png', type: 'potion' },
+    { file: 'Yellow_Potion.png', attack: 'Yellow_Potion_A.png', type: 'potion' },
+    { file: 'Green_Potion.png', attack: 'Green_Potion_A.png', type: 'potion' },
+    { file: 'Blue_Potion.png', attack: 'Blue_Potion_A.png', type: 'potion' },
+    { file: 'Purple_Potion.png', attack: 'Purple_Potion_A.png', type: 'potion' },
+    { file: 'Black_Potion.png', attack: 'Black_Potion_A.png', type: 'potion' },
+    { file: 'Pink_Sword.png', attack: 'Pink_Sword_A.png', type: 'sword' },
+    { file: 'Red_Sword.png', attack: 'Red_Sword_A.png', type: 'sword' },
+    { file: 'Orange_Sword.png', attack: 'Orange_Sword_A.png', type: 'sword' },
+    { file: 'Yellow_Sword.png', attack: 'Yellow_Sword_A.png', type: 'sword' },
+    { file: 'Green_Sword.png', attack: 'Green_Sword_A.png', type: 'sword' },
+    { file: 'Blue_Sword.png', attack: 'Blue_Sword_A.png', type: 'sword' },
+    { file: 'Purple_Sword.png', attack: 'Purple_Sword_A.png', type: 'sword' },
+    { file: 'Black_Sword.png', attack: 'Black_Sword_A.png', type: 'sword' },
+];
 
 function inventoryButtonX() {
     return width / 2 - inventoryButtonW / 2;
@@ -38,14 +57,8 @@ function closeInventory() {
 
 function loadInventoryImages() {
     inventoryBackground = loadImage('src/art/Inventory_Background.png');
-
-    itemImages = [];
-
-    let itemFiles = ['Potion.png', 'Sword.png'];
-
-    for (let file of itemFiles) {
-        itemImages.push(loadImage('src/art/' + file));
-    }
+    itemImages = items.map(item => loadImage('src/art/' + item.file));
+    attackImages = items.map(item => loadImage('src/art/' + item.attack));
 }
 
 function drawInventory() {
