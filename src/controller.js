@@ -136,7 +136,8 @@ class PlayerController {
                 }
             }
         }
-        const usingPotion = selectedItem === itemImages[0];
+        const index = itemImages.indexOf(selectedItem);
+        const usingPotion = index !== -1 && items[index].type === 'potion';
 
         let attackSound;
         if (killedEnemy) {
@@ -186,7 +187,8 @@ class PlayerController {
             return;
         }
 
-        const weaponSprite = selectedItem === itemImages[0] ? potionUseSprite : attackSprite;
+        const index = itemImages.indexOf(selectedItem);
+        const weaponSprite = index === -1 ? attackSprite : attackImages[index];
 
         let angle = 0;
         let offsetX = 0;
