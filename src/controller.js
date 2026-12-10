@@ -240,6 +240,14 @@ class PlayerController {
         image(weaponSprite, 0, 0, 50, 50);
         pop();
     }
+
+    setPosition(x, y) {
+        this.player.setX(x);
+        this.player.setY(y);
+
+        this.playerX = x;
+        this.playerY = y;
+    }
 }
 
 class EnemyController {

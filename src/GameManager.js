@@ -142,15 +142,25 @@ function canEnterDoor() {
 
 function areaTransition() {
     if (currentArea === 'safe') {
+        // Enter dungeon
         currentArea = 'dungeon';
-        player.setX(50);
-        player.setY(350);
 
+        // Generate a fresh dungeon
+        generateDungeon();
+
+        // Move player to dungeon entrance
+        playerController.setPosition(50, 350);
     }
     else if (currentArea === 'dungeon') {
+        // Return to safe area
         currentArea = 'safe';
-        player.setX(50);
-        player.setY(350);
 
+        // Remove the dungeon
+        wallArray = [];
+        enemyArray = [];
+        enemyControllerArray = [];
+
+        // Move player to safe area entrance
+        playerController.setPosition(50, 350);
     }
 }
