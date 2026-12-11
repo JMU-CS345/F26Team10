@@ -10,6 +10,8 @@ class PlayerController {
         this.attackStartTime = 0;
         this.attackDuration = 200;
         this.lastAttackTime = -Infinity;
+        this.moveCooldown = 150;
+        this.lastMoveTime = 0;
     }
 
     move(key) {
@@ -21,6 +23,14 @@ class PlayerController {
         if (!this.checkCollision(key) && !canEnterDoor()) {
             return;
         }
+
+        let currentTime = millis();
+
+        if (currentTime - this.lastMoveTime < this.moveCooldown) {
+            return;
+        }
+
+        this.lastMoveTime = currentTime;
 
         switch (key) {
             case 'a':
@@ -173,7 +183,7 @@ class PlayerController {
             }
         }
 
-                // Attack pedestals
+        // Attack pedestals
         for (const pedestal of pedestalArray) {
             if (!pedestal.isAlive()) continue;
 

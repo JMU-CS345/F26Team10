@@ -22,27 +22,6 @@ function keyPressed() {
     return;
   }
   if (isInventoryOpen) return;
-
-  let movementKey = movementKeyPress(key);
-
-  if (movementKey !== undefined) {
-    playerController.move(movementKey);
-  }
-}
-
-function movementKeyPress(key) {
-  if (key === 'a' || key === 'A' || keyCode === LEFT_ARROW) {
-    return 'a';
-  }
-  else if (key === 'd' || key === 'D' || keyCode === RIGHT_ARROW) {
-    return 'd';
-  }
-  else if (key === 's' || key === 'S' || keyCode === DOWN_ARROW) {
-    return 's';
-  }
-  else if (key === 'w' || key === 'W' || keyCode === UP_ARROW) {
-    return 'w';
-  }
 }
 
 function keyReleased() {
@@ -50,4 +29,23 @@ function keyReleased() {
     attackKeyHeld = false;
     playerController.attack()
   }
+}
+
+function handleMovement() {
+    if (!isRunning || isSettingsOpen || isInventoryOpen) {
+        return;
+    }
+
+    if (keyIsDown(LEFT_ARROW) || keyIsDown(65)) {
+        playerController.move('a');
+    }
+    else if (keyIsDown(RIGHT_ARROW) || keyIsDown(68)) {
+        playerController.move('d');
+    }
+    else if (keyIsDown(UP_ARROW) || keyIsDown(87)) {
+        playerController.move('w');
+    }
+    else if (keyIsDown(DOWN_ARROW) || keyIsDown(83)) {
+        playerController.move('s');
+    }
 }

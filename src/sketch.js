@@ -38,6 +38,7 @@ function draw() {
         gameOver();
         return;
       }
+      handleMovement();
       drawBackground();
       drawGrid();
       drawPlayer();
