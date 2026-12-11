@@ -138,8 +138,7 @@ class PlayerController {
         this.isAttacking = true;
         this.attackStartTime = currentTime;
 
-        let hitEnemy = false;
-        let killedEnemy = false;
+        let attackSound = swordSound
 
         for (const controller of enemyControllerArray) {
             const enemy = controller.enemy;

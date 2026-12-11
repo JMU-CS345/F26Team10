@@ -3,7 +3,7 @@ let isRunning = false;
 let loaded = false;
 let spriteHeight;
 let player;
-let exitButton2;HEAD
+let exitButton2;
 let currentArea;
 let door;
 let pedestalArray;
