@@ -69,6 +69,7 @@ function draw() {
 
       drawSettings();
       drawInventoryButton();
+      if (isRunning) updateMana();
       drawInventory();
       drawStars(player);
       drawHearts(player);
@@ -77,10 +78,8 @@ function draw() {
 }
 
 function drawSelect() {
-  fill(0);
-  noStroke();
-  textSize(40);
-  text('CHOOSE YOUR CHARACTER', width / 2, 150);
+  image(basicBackgroundSprite, 0, 0);
+  image(chooseCharacterSprite, 400, 100);
 
   if (loaded) {
     for (let i = 0; i < characters.length; i++) {
@@ -231,7 +230,7 @@ function drawStars(player) {
   for (let i = 0; i < player.maxMana / 2; i++) {
     const remaining = player.getMana() - i * 2;
     const image_ = remaining >= 2 ? starImages.full
-      : remaining === 1 ? starImages.half
+      : remaining >= 1 ? starImages.half
         : starImages.empty;
     image(image_, 10 + i * (size + 4), 10, size, size);
   }

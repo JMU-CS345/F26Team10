@@ -14,6 +14,8 @@ let doorSprite;
 let pedestalSprite;
 let wallSprite = {};
 let backgroundSprite = {};
+let basicBackgroundSprite;
+let chooseCharacterSprite;
 let heartImages = {};
 let starImages = {};
 
@@ -63,6 +65,8 @@ function preload() {
     death_screen = loadImage('src/art/Death_Screen.png');
     doorSprite = loadImage('src/art/Door.png');
     pedestalSprite = loadImage('src/art/Pedestal.png');
+    basicBackgroundSprite = loadImage('src/art/BasicBackground.png');
+    chooseCharacterSprite = loadImage('src/art/ChooseCharacter.png');
     loadInventoryImages();
 
     backgroundMusic = loadSound('src/sound/backgroundMusic.mp3');

@@ -126,12 +126,13 @@ class PlayerController {
     }
 
     attack() {
-        let currentTime = millis();
-
         if (!loaded || !isRunning || isSettingsOpen || isInventoryOpen) return;
 
+        const currentTime = millis();
         if (currentTime - this.lastAttackTime < this.attackCooldown) return;
 
+        const potion = selectedPotion();
+        if (potion && !potionCanBeUsed(potion)) return;
         this.lastAttackTime = currentTime;
 
         this.isAttacking = true;
@@ -140,36 +141,18 @@ class PlayerController {
         let hitEnemy = false;
         let killedEnemy = false;
 
-        // Attack enemies
         for (const controller of enemyControllerArray) {
-            let enemy = controller.enemy;
+            const enemy = controller.enemy;
+            if (!enemy.isAlive() || !this.isEnemyInAttackRange(enemy)) continue;
 
-            if (!enemy.isAlive()) continue;
-
-            if (this.isEnemyInAttackRange(enemy)) {
-                hitEnemy = true;
-                enemy.takeDamage(this.player.getDamage());
-
-                if (enemy.isAlive()) {
-                    controller.stun(1000);
-                    controller.knockback(this.player.getDirection());
-                } else {
-                    killedEnemy = true;
-                }
+            enemy.takeDamage(this.player.getDamage());
+            if (enemy.isAlive()) {
+                controller.stun(1000);
+                controller.knockback(this.player.getDirection());
+                if (attackSound !== enemyDeath) attackSound = enemySlash;
+            } else {
+                attackSound = enemyDeath;
             }
-        }
-        const index = itemImages.indexOf(selectedItem);
-        const usingPotion = index !== -1 && items[index].type === 'potion';
-
-        let attackSound;
-        if (killedEnemy) {
-            attackSound = enemyDeath;
-        } else if (hitEnemy) {
-            attackSound = usingPotion ?
-                potionHitSound :
-                enemySlash;
-        } else {
-            attackSound = usingPotion ? potionSound : swordSound;
         }
         attackSound.setVolume(6);
         attackSound.play();
