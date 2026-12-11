@@ -33,8 +33,11 @@ function draw() {
   if (isRunning) {
     if (loaded) {
       if (!player.isAlive()) {
-        backgroundMusic.stop();
-        dyingSound.play();
+        if (!dyingSoundPlayed) {
+          dyingSoundPlayed = true;
+          backgroundMusic.stop();
+          dyingSound.play();
+        }
         gameOver();
         return;
       }
