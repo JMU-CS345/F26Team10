@@ -44,6 +44,7 @@ function chooseCharacter(i) {
     right = characters[i].right;
     player.setSprite(down);
     player.setClassID(i)
+    resetPotions();
 
     for (let b of charButtons) b.remove();
     charButtons = [];
@@ -122,6 +123,7 @@ function resetGame() {
 
     isInventoryOpen = false;
     selectedItem = null;
+    resetPotions();
 
     closeSettings();
     if (settingsButton) {

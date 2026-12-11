@@ -101,6 +101,8 @@ function drawInventory() {
         image(selectedItem, panelX + boxX, panelY + boxY, boxW, boxH);
     }
     drawInvCloseButton();
+    drawPotionInfo();
+    drawSwordInfo();
 }
 
 function drawInventoryButton() {
