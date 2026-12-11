@@ -27,7 +27,7 @@ function startGame() {
     button.remove();
 
     for (let i = 0; i < characters.length; i++) {
-        let b = createButton(characters[i].name);
+        let b = createImg("src/art/" + characters[i].name +"_Text.png")
         b.size(120, 40);
         b.position(540 + i * 200, 500);
         b.mouseClicked(() => chooseCharacter(i));
