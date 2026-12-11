@@ -171,8 +171,7 @@ class PlayerController {
         }
 
         const index = itemImages.indexOf(selectedItem);
-        if (index === -1) return;
-        const weaponSprite = attackImages[index];
+        const weaponSprite = index === -1 ? attackImages[13] : attackImages[index];
 
         let angle = 0;
         let offsetX = 0;

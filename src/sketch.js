@@ -60,6 +60,7 @@ function draw() {
       drawInventoryButton();
       if (isRunning) updateMana();
       drawInventory();
+      drawStatusBackground();
       drawStars(player);
       drawHearts(player);
     }
@@ -222,4 +223,14 @@ function drawStars(player) {
         : starImages.empty;
     image(image_, 10 + i * (size + 4), 10, size, size);
   }
+}
+
+function drawStatusBackground() {
+  const size = 32;
+  const padding = 8;
+  const barWidth = 6 * (size + 4) - 4 + padding * 2;
+  const barHeight = 50 - 10 + size + padding * 2;
+  noStroke();
+  fill(255);
+  rect(10 - padding, 10 - padding, barWidth, barHeight, 8);
 }
