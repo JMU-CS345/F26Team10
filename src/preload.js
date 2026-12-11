@@ -3,6 +3,8 @@ let start_background;
 let mouseSprite;
 let spiderSprite;
 let snakeSprite;
+let moleSprite;
+let snailSprite;
 let start_logo;
 let attackSprite;
 let potionUseSprite;
@@ -57,6 +59,8 @@ function preload() {
     mouseSprite = loadImage('src/art/Mouse.png');
     spiderSprite = loadImage('src/art/Spider.png');
     snakeSprite = loadImage('src/art/Snake.png');
+    moleSprite = loadImage('src/art/Mole.png');
+    snailSprite = loadImage('src/art/Snail.png');
     start_logo = loadImage('src/art/Start_Logo.png');
     attackSprite = loadImage('src/art/Sword_Attack.png');
     potionUseSprite = loadImage('src/art/Potion_Use.png');
