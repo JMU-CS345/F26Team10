@@ -38,7 +38,7 @@ class PlayerController {
                 this.player.setY(this.playerY += gridDivision)
                 this.playerY = this.player.getY();
                 this.player.setDirection('down')
-                this.player.setSprite(characters[this.player.getClassID()].files[3]);
+                this.player.setSprite(characters[this.player.getClassID()].files[0]);
                 break;
             case 'w':
                 this.player.setY(this.playerY -= gridDivision)
