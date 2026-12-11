@@ -156,6 +156,9 @@ function resetGame() {
 }
 
 function canEnterDoor() {
+    if (!player || !door) {
+        return false;
+    }
     return player.getX() === door.getX() && player.getY() === door.getY();
 }
 

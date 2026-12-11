@@ -46,7 +46,8 @@ class PlayerController {
                 // Check whether the player is entering the door
                 let nextX = this.playerX + gridDivision;
                 let nextY = this.playerY;
-                if (nextX === door.getX() + 50 && nextY === door.getY()) {
+
+                if (door && nextX === door.getX() + 50 && nextY === door.getY()) {
                     if (!door.getOpen()) {
                         return;
                     }

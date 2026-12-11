@@ -56,11 +56,13 @@ function preload() {
     backgroundSprite.dungeon = loadImage('src/art/Dungeon_Background.png');
     backgroundSprite.safe = loadImage('src/art/Safe_Background.png');
     start_background = loadImage('src/art/Start_Background.png');
+    
     mouseSprite = loadImage('src/art/Mouse.png');
     spiderSprite = loadImage('src/art/Spider.png');
     snakeSprite = loadImage('src/art/Snake.png');
     moleSprite = loadImage('src/art/Mole.png');
     snailSprite = loadImage('src/art/Snail.png');
+
     start_logo = loadImage('src/art/Start_Logo.png');
     attackSprite = loadImage('src/art/Sword_Attack.png');
     potionUseSprite = loadImage('src/art/Potion_Use.png');
