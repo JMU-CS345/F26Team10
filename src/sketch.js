@@ -55,9 +55,9 @@ function draw() {
       entitiesAlive();
       drawEnemies();
 
+      enemyCollision();
       if (millis() - lastTime >= interval) {
         lastTime = millis();
-        enemyCollision();
         updateEnemies();
       }
 

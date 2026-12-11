@@ -48,7 +48,7 @@ class Player extends Entity {
     }
 
     addItem(item) {
-        for (let i = 0; i < this.inventory.length; i ++) {
+        for (let i = 0; i < this.inventory.length; i++) {
             if (this.inventory[i] == null) {
                 this.inventory[i] = item;
                 break;
@@ -57,11 +57,33 @@ class Player extends Entity {
     }
 
     removeItem(item) {
-        for (let i = 0; i < this.inventory.length; i ++) {
+        for (let i = 0; i < this.inventory.length; i++) {
             if (this.inventory[i] == item) {
                 this.inventory[i] = null;
                 break;
             }
+        }
+    }
+
+    upgrade(upgrade) {
+        switch (upgrade) {
+            case Upgrades.HEAL:
+                this.health += 4;
+                break;
+            case Upgrades.MAXHEALTH:
+                this.maxHealth += 2;
+                this.setHealth(this.health += 2);
+                break;
+            case Upgrades.MANA:
+                this.mana += 4;
+                break;
+            case Upgrades.MAXMANA:
+                this.maxMana += 2;
+                this.setMana(this.mana += 2);
+                break;
+            case Upgrades.DAMAGE:
+                this.damage++;
+                break;
         }
     }
 }

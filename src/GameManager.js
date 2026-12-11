@@ -6,6 +6,7 @@ let player;
 let exitButton2;
 let currentArea;
 let door;
+let pedestalArray;
 let enemyArray;
 let enemyControllerArray;
 let wallArray;
@@ -18,6 +19,11 @@ function showStartScreen() {
     textSize(70);
     textAlign(CENTER, CENTER);
     fill(255);
+
+    if (button) {
+        button.remove();
+    }
+
     button = createImg('src/art/PlayButton.png', 'Play');
     button.position(700, 450);
     button.size(200, 200);
@@ -28,7 +34,10 @@ function showStartScreen() {
 
 function startGame() {
     isSelecting = true;
-    button.remove();
+    if (button) {
+        button.remove();
+        button = null;
+    }
 
     for (let i = 0; i < characters.length; i++) {
         let b = createButton(characters[i].name);
@@ -91,7 +100,15 @@ function initializeGame() {
     player = new Player(50, 350, 6, 10);
     playerController = new PlayerController(player);
 
+    //Create door
     door = new Door(1500, 350);
+
+    //Create upgrade pedestals
+    pedestalArray = [];
+    let pedestalA = new Pedestal(300, 150);
+    let pedestalB = new Pedestal(900, 650);
+    pedestalArray[0] = pedestalA;
+    pedestalArray[1] = pedestalB;
 
     // Create walls
     wallArray = [];
@@ -172,4 +189,17 @@ function updateDoorState() {
 
     // Door opens when no enemies remain
     door.setOpen(!enemiesRemaining);
+}
+
+function updatePedestals() {
+    for (let pedestal of pedestalArray) {
+        if (pedestal.isDestroyed()) {
+            applyUpgrade(pedestal.getHeldItem());
+
+            // Remove both pedestals
+            pedestalArray = [];
+
+            break;
+        }
+    }
 }

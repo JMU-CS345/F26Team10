@@ -11,6 +11,7 @@ let play_button;
 let settings_background;
 let death_screen;
 let doorSprite;
+let pedestalSprite;
 let wallSprite = {};
 let backgroundSprite = {};
 let heartImages = {};
@@ -45,7 +46,7 @@ function preload() {
     starImages.empty = loadImage('src/art/Empty_Star.png');
     starImages.half = loadImage('src/art/Half_Star.png');
     starImages.full = loadImage('src/art/Full_Star.png');
-  
+
     wallSprite.full = loadImage('src/art/Wall_Sprite.png');
     wallSprite.broken = loadImage('src/art/Broken_Wall.png')
     backgroundSprite.dungeon = loadImage('src/art/Dungeon_Background.png');
@@ -61,6 +62,7 @@ function preload() {
     settings_background = loadImage('src/art/Settings_Background.png');
     death_screen = loadImage('src/art/Death_Screen.png');
     doorSprite = loadImage('src/art/Door.png');
+    pedestalSprite = loadImage('src/art/Pedestal.png');
     loadInventoryImages();
 
     backgroundMusic = loadSound('src/sound/backgroundMusic.mp3');
