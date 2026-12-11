@@ -6,6 +6,9 @@ describe("Player movement", function () {
   beforeEach(function() {
     loaded = true;
     isRunning = true;
+    isInventoryOpen = false;
+    gridDivision = 50;
+    mapSize = 1600;
     player = new Player(125, 125, 5, 10);
     playerController = new PlayerController(player);
     door = new Door(500, 500);
