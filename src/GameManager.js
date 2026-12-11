@@ -3,15 +3,19 @@ let isRunning = false;
 let loaded = false;
 let spriteHeight;
 let player;
-let exitButton2;
+let exitButton2;HEAD
 let currentArea;
 let door;
 let pedestalArray;
 let enemyArray;
 let enemyControllerArray;
 let wallArray;
+let dyingSoundPlayed = false;
 
 function showStartScreen() {
+    if (button) button.remove();
+    for (let b of charButtons) b.remove();
+    charButtons = [];
     clear();
     image(start_background, 0, 0);
     image(start_logo, 0, 0);
@@ -23,7 +27,6 @@ function showStartScreen() {
     if (button) {
         button.remove();
     }
-
     button = createImg('src/art/PlayButton.png', 'Play');
     button.position(700, 450);
     button.size(200, 200);
@@ -33,6 +36,7 @@ function showStartScreen() {
 
 
 function startGame() {
+    if (isSelecting) return;
     isSelecting = true;
     if (button) {
         button.remove();
@@ -123,7 +127,7 @@ function resetGame() {
     isRunning = false;
     isSelecting = false;
     isSettingsOpen = false;
-
+    dyingSoundPlayed = false;
     isInventoryOpen = false;
     selectedItem = null;
     resetPotions();

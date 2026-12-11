@@ -37,7 +37,7 @@ class PlayerController {
                 this.player.setX(this.playerX -= gridDivision)
                 this.playerX = this.player.getX();
                 this.player.setDirection('left')
-                this.player.setSprite(characters[this.class].files[1]);
+                this.player.setSprite(characters[this.player.getClassID()].files[1]);
                 break;
             case 'd':
                 this.player.setDirection('right');
@@ -62,13 +62,13 @@ class PlayerController {
                 this.player.setY(this.playerY += gridDivision)
                 this.playerY = this.player.getY();
                 this.player.setDirection('down')
-                this.player.setSprite(characters[this.class].files[0]);
+                this.player.setSprite(characters[this.player.getClassID()].files[0]);
                 break;
             case 'w':
                 this.player.setY(this.playerY -= gridDivision)
                 this.playerY = this.player.getY();
                 this.player.setDirection('up')
-                this.player.setSprite(characters[this.class].files[2]);
+                this.player.setSprite(characters[this.player.getClassID()].files[2]);
                 break;
         }
     }
@@ -212,7 +212,8 @@ class PlayerController {
         }
 
         const index = itemImages.indexOf(selectedItem);
-        const weaponSprite = index === -1 ? attackSprite : attackImages[index];
+        if (index === -1) return;
+        const weaponSprite = attackImages[index];
 
         let angle = 0;
         let offsetX = 0;
