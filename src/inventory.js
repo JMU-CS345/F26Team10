@@ -160,3 +160,8 @@ function inventoryClick() {
     }
 }
 
+function selectDefaultItem() {
+    const i = items.findIndex(item => item.file === 'Blue_Sword.png');
+    selectedItem = itemImages[i];
+}
+
