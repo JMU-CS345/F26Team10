@@ -1,40 +1,35 @@
+
 <!doctype html>
-<!--
-  SpecRunner.html: runs your Jasmine specs in the browser.
-
-  Keep this file at the TOP LEVEL of your repo. The GitHub workflow looks for it there.
-  Open it with VS Code Live Server to see the results.
-
-  Every time you add a source file or a spec file, add a <script> tag for it below,
-  or its tests will not run.
--->
 <html>
 <head>
   <meta charset="utf-8">
   <title>Mage Quest specs</title>
 
-  <!-- Jasmine (loaded from a CDN, so nothing to install) -->
+  <!-- Jasmine -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jasmine-core@5.1.2/lib/jasmine-core/jasmine.css">
   <script src="https://cdn.jsdelivr.net/npm/jasmine-core@5.1.2/lib/jasmine-core/jasmine.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jasmine-core@5.1.2/lib/jasmine-core/jasmine-html.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jasmine-core@5.1.2/lib/jasmine-core/boot0.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jasmine-core@5.1.2/lib/jasmine-core/boot1.js"></script>
 
-  <!-- Code under test: the same order as index.html, but WITHOUT p5.js and sketch.js -->
-  <!-- e.g. <script src="src/model/player.js"></script> -->
-  <script src="src/preload.js"></script>
+  <!-- Source files -->
+  <script src="src/Preload.js"></script>
   <script src="src/Entity.js"></script>
-  <script src="src/player.js"></script>
+  <script src="src/Player.js"></script>
+  <script src="src/Door.js"></script>
+  <script src="src/Pedestal.js"></script>
   <script src="src/Enemy.js"></script>
   <script src="src/Wall.js"></script>
-  <script src="src/Door.js"></script>
+  <script src="src/Controller.js"></script>
+  <script src="src/KeyPress.js"></script>
   <script src="src/GameManager.js"></script>
-  <script src="src/settings.js"></script>
-  <script src="src/controller.js"></script>
-  <script src="src/sketch.js"></script>
-  
+  <script src="src/DungeonGenerator.js"></script>
+  <script src="src/Settings.js"></script>
+  <script src="src/Inventory.js"></script>
+  <script src="src/potions.js"></script>
+  <script src="src/swords.js"></script>
 
-  <!-- Specs: change "test/" if your team's test folder has a different name -->
+  <!-- Specs -->
   <script src="test/example.spec.js"></script>
   <script src="test/player_movement.spec.js"></script>
   <script src="test/entity.spec.js"></script>
