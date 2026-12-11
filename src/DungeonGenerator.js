@@ -67,3 +67,10 @@ function generateDungeon() {
         );
     }
 }
+
+function generateSafeArea() {
+    let pedestalA = new Pedestal(300, 150);
+    let pedestalB = new Pedestal(900, 650);
+    pedestalArray[0] = pedestalA;
+    pedestalArray[1] = pedestalB;
+}

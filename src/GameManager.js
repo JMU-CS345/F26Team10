@@ -105,10 +105,6 @@ function initializeGame() {
 
     //Create upgrade pedestals
     pedestalArray = [];
-    let pedestalA = new Pedestal(300, 150);
-    let pedestalB = new Pedestal(900, 650);
-    pedestalArray[0] = pedestalA;
-    pedestalArray[1] = pedestalB;
 
     // Create walls
     wallArray = [];
@@ -116,6 +112,8 @@ function initializeGame() {
     // Create enemies and their controllers
     enemyArray = [];
     enemyControllerArray = [];
+
+    generateSafeArea();
 
     // Reset timers
     lastDamageTime = -Infinity;
@@ -176,6 +174,7 @@ function areaTransition() {
         wallArray = [];
         enemyArray = [];
         enemyControllerArray = [];
+        generateSafeArea();
 
         // Move player to safe area entrance
         playerController.setPosition(50, 350);
@@ -193,12 +192,11 @@ function updateDoorState() {
 
 function updatePedestals() {
     for (let pedestal of pedestalArray) {
-        if (pedestal.isDestroyed()) {
-            applyUpgrade(pedestal.getHeldItem());
+        if (!pedestal.isAlive()) {
+            player.upgrade(pedestal.getHeldItem());
 
             // Remove both pedestals
             pedestalArray = [];
-
             break;
         }
     }

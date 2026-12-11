@@ -66,16 +66,17 @@ class Player extends Entity {
     }
 
     upgrade(upgrade) {
+        console.log(upgrade);
         switch (upgrade) {
             case Upgrades.HEAL:
-                this.health += 4;
+                this.setHealth(this.health + 4);
                 break;
             case Upgrades.MAXHEALTH:
                 this.maxHealth += 2;
                 this.setHealth(this.health += 2);
                 break;
             case Upgrades.MANA:
-                this.mana += 4;
+                this.setMana(this.mana + 4);
                 break;
             case Upgrades.MAXMANA:
                 this.maxMana += 2;

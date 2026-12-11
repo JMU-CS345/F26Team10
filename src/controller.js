@@ -172,6 +172,16 @@ class PlayerController {
                 wall.takeDamage(this.player.getDamage());
             }
         }
+
+                // Attack pedestals
+        for (const pedestal of pedestalArray) {
+            if (!pedestal.isAlive()) continue;
+
+            if (this.isEnemyInAttackRange(pedestal)) {
+                pedestal.takeDamage(this.player.getDamage());
+                updatePedestals();
+            }
+        }
     }
 
     isEnemyInAttackRange(enemy) {

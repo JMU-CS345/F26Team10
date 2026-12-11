@@ -48,6 +48,11 @@ function draw() {
         updateDoorState();
       }
 
+      if (currentArea === 'safe') {
+        drawPedestals();
+        updatePedestals();
+      }
+
       if (door.getOpen()) {
         drawDoor();
       }
@@ -243,4 +248,31 @@ function drawDoor() {
   image(door.getSprite(), 0, 0);
 
   pop();
+}
+
+function drawPedestals() {
+  for (let pedestal of pedestalArray) {
+    image(pedestal.getSprite(), pedestal.getX(), pedestal.getY(), 50, 50);
+    drawUpgrades(pedestal.getHeldItem(), pedestal);
+  }
+}
+
+function drawUpgrades(upgrade, pedestal) {
+  switch (upgrade) {
+    case Upgrades.HEAL:
+      image(heartImages.full, pedestal.getX() + 10, pedestal.getY() - 10)
+      break;
+    case Upgrades.MAXHEALTH:
+      image(heartImages.empty, pedestal.getX() + 10, pedestal.getY() - 10)
+      break;
+    case Upgrades.MANA:
+      image(starImages.full, pedestal.getX() + 10, pedestal.getY() - 10)
+      break;
+    case Upgrades.MAXMANA:
+      image(starImages.empty, pedestal.getX() + 10, pedestal.getY() - 10)
+      break;
+    case Upgrades.DAMAGE:
+      image(attackSprite, pedestal.getX() + 10, pedestal.getY() - 10)
+      break;
+  }
 }

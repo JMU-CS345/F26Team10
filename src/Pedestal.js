@@ -9,7 +9,7 @@ const Upgrades = Object.freeze({
 class Pedestal extends Entity {
     constructor(x, y) {
         super(x, y, pedestalSprite);
-        this.heldItem = this.getRandomUpgrade;
+        this.heldItem = this.getRandomUpgrade();
         this.health = 1;
     }
 
