@@ -113,8 +113,6 @@ function initializeGame() {
     enemyArray = [];
     enemyControllerArray = [];
 
-    generateSafeArea();
-
     // Reset timers
     lastDamageTime = -Infinity;
     lastTime = millis();
