@@ -4,7 +4,7 @@ class PlayerController {
         this.playerX = player.getX();
         this.playerY = player.getY();
         this.class = player.getClassID();
-        this.attackCooldown = 700;
+        this.attackCooldown = 500;
 
         this.isAttacking = false;
         this.attackStartTime = 0;
