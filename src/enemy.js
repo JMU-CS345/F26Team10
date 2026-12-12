@@ -38,6 +38,7 @@ class Enemy extends Entity {
                 this.damage = 1;
                 this.dangerValue = 3;
                 this.setSprite(moleSprite);
+                break;
             case EnemyType.SNAIL:
                 this.health = 3;
                 this.damage = 3;

@@ -1,3 +1,6 @@
+const dangerPerDungeon = 5;
+const MAX_DANGER = 50;
+const statBoostPerDungeon = 0.1;
 
 function generateDungeon() {
     // Start with empty dungeon entity arrays
@@ -18,16 +21,50 @@ function generateDungeon() {
             }
         }
     }
+    spawnEnemies();
+}
 
-    // Generate enemies
-    const enemyTypes = Object.values(EnemyType);
-    const enemyCount = 8;
+function chooseEnemies(level) {
+    const dangerAllowed = Math.min(level * dangerPerDungeon, MAX_DANGER);
+    const choices = Object.values(EnemyType).map(type => {
+        const danger = new Enemy(0, 0, type).getDangerValue();
+        return { type, units: danger * 2 };
+    });
+    const strongest = Math.max(...choices.map(c => c.units));
+    const total = dangerAllowed * 2;
+    const accessible = [true];
+    for (let n = 1; n <= total; n++) {
+        accessible[n] = choices.some(c => accessible[n - c.units]);
+    }
+    const capLevel = MAX_DANGER / dangerPerDungeon;
+    const progress = Math.min((level - 1) / (capLevel - 1), 1);
+    const types = [];
+    let left = total;
+    while (left > 0) {
+        const options = choices.filter(c => accessible[left - c.units]);
+        if (options.length === 0) break;
+        const weight = options.map(c => Math.pow(c.units / strongest, progress));
 
-    for (let i = 0; i < enemyCount; i++) {
+        let roll = Math.random() * weight.reduce((sum, w) => sum + w, 0);
+        let i = 0;
+        while (i < options.length - 1 && roll >= weight[i]) {
+            roll -= weight[i];
+            i++;
+        }
+        types.push(options[i].type);
+        left -= options[i].units;
+    }
+    return types;
+}
+
+function spawnEnemies() {
+    const capLevel = MAX_DANGER / dangerPerDungeon;
+    const statMultiplier = 1 + Math.max(0, dungeonLevel - capLevel) * statBoostPerDungeon;
+
+    for (const type of chooseEnemies(dungeonLevel)) {
         let x;
         let y;
         let validPosition = false;
-
         // Find an unoccupied position
         while (!validPosition) {
             x = Math.floor(Math.random() * 30) * gridDivision + 50;
@@ -54,12 +91,10 @@ function generateDungeon() {
                 );
         }
 
-        // Randomly select an enemy type
-        let randomType = enemyTypes[
-            Math.floor(Math.random() * enemyTypes.length)
-        ];
+        const enemy = new Enemy(x, y, type);
 
-        let enemy = new Enemy(x, y, randomType);
+        enemy.setHealth(Math.round(enemy.getHealth() * statMultiplier));
+        enemy.setDamage(Math.round(enemy.getDamage() * statMultiplier));
 
         enemyArray.push(enemy);
         enemyControllerArray.push(
@@ -74,3 +109,5 @@ function generateSafeArea() {
     pedestalArray[0] = pedestalA;
     pedestalArray[1] = pedestalB;
 }
+
+

@@ -139,7 +139,13 @@ class PlayerController {
         this.isAttacking = true;
         this.attackStartTime = currentTime;
 
-        let attackSound = swordSound
+        if (potion) {
+            castPotion(this, potion);
+            this.hitPedestals(potion.area);
+            return;
+        }
+
+        let attackSound = swordSound;
 
         for (const controller of enemyControllerArray) {
             const enemy = controller.enemy;
@@ -154,8 +160,6 @@ class PlayerController {
                 attackSound = enemyDeath;
             }
         }
-        attackSound.setVolume(6);
-        attackSound.play();
 
         // Attack walls
         for (const wall of wallArray) {
@@ -167,10 +171,21 @@ class PlayerController {
         }
 
         // Attack pedestals
+        this.hitPedestals(false);
+
+        attackSound.setVolume(6);
+        attackSound.play();
+    }
+
+    hitPedestals(area) {
         for (const pedestal of pedestalArray) {
             if (!pedestal.isAlive()) continue;
 
-            if (this.isEnemyInAttackRange(pedestal)) {
+            const near = Math.abs(pedestal.getX() - this.player.getX()) <= gridDivision &&
+                Math.abs(pedestal.getY() - this.player.getY()) <= gridDivision;
+            const inRange = area ? near : this.isEnemyInAttackRange(pedestal);
+
+            if (inRange) {
                 pedestal.takeDamage(this.player.getDamage());
                 updatePedestals();
             }
