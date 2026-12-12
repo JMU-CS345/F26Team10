@@ -36,6 +36,7 @@ function draw() {
         if (!dyingSoundPlayed) {
           dyingSoundPlayed = true;
           backgroundMusic.stop();
+          dyingSound.setVolume(0.2);
           dyingSound.play();
         }
         gameOver();
@@ -283,6 +284,7 @@ function drawUpgrades(upgrade, pedestal) {
       break;
   }
 }
+
 function drawStatusBackground() {
   const size = 32;
   const padding = 8;

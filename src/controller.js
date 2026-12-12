@@ -160,6 +160,8 @@ class PlayerController {
                 attackSound = enemyDeath;
             }
         }
+        attackSound.setVolume(0.2);
+        attackSound.play();
 
         // Attack walls
         for (const wall of wallArray) {
@@ -173,7 +175,7 @@ class PlayerController {
         // Attack pedestals
         this.hitPedestals(false);
 
-        attackSound.setVolume(6);
+        attackSound.setVolume(0.2);
         attackSound.play();
     }
 
@@ -281,14 +283,20 @@ class EnemyController {
         this.enemyY = enemy.getY();
 
         this.stunnedUntil = 0;
+        this.moveCooldown = enemy.getType() === EnemyType.SNAIL ? 1000 : 500;
+        this.lastMoveTime = 0;
     }
 
     move() {
         if (!loaded || !this.enemy.isAlive()) return;
 
-        if (millis() < this.stunnedUntil) {
-            return;
-        }
+        let currentTime = millis();
+
+        if (currentTime < this.stunnedUntil) return;
+
+        if (currentTime - this.lastMoveTime < this.moveCooldown) return;
+
+        this.lastMoveTime = currentTime;
 
         switch (this.enemy.getType()) {
             case EnemyType.MOUSE:
@@ -299,6 +307,12 @@ class EnemyController {
                 break;
             case EnemyType.SNAKE:
                 this.moveSnake();
+                break;
+            case EnemyType.MOLE:
+                this.moveMole();
+                break;
+            case EnemyType.SNAIL:
+                this.moveSpider();
                 break;
         }
     }
@@ -405,6 +419,65 @@ class EnemyController {
                 this.moveInDirection(direction);
                 return;
             }
+        }
+    }
+
+    moveMole() {
+        let dx = this.player.getX() - this.enemy.getX();
+        let dy = this.player.getY() - this.enemy.getY();
+
+        let directions = [];
+
+        // Determine which direction gets the mole closer
+        if (dx !== 0) {
+            directions.push({
+                x: Math.sign(dx) * gridDivision,
+                y: 0
+            });
+        }
+
+        if (dy !== 0) {
+            directions.push({
+                x: 0,
+                y: Math.sign(dy) * gridDivision
+            });
+        }
+
+        // Randomize which direction the mole tries first
+        directions.sort(() => Math.random() - 0.5);
+
+        for (let direction of directions) {
+            let nextX = this.enemy.getX() + direction.x;
+            let nextY = this.enemy.getY() + direction.y;
+
+            // Check map boundaries
+            if (
+                nextX < 0 ||
+                nextX > mapSize - gridDivision ||
+                nextY < 0 ||
+                nextY > (mapSize / 2) - gridDivision
+            ) {
+                continue;
+            }
+
+            // Check other enemies, but deliberately ignore walls
+            let occupied = enemyArray.some(other =>
+                other !== this.enemy &&
+                other.isAlive() &&
+                other.getX() === nextX &&
+                other.getY() === nextY
+            );
+
+            if (occupied) {
+                continue;
+            }
+
+            this.enemyX = nextX;
+            this.enemyY = nextY;
+
+            this.enemy.setX(this.enemyX);
+            this.enemy.setY(this.enemyY);
+            return;
         }
     }
 

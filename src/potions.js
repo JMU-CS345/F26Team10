@@ -82,7 +82,7 @@ function castPotion(controller, potion) {
             }
         }
     }
-    spellSound.setVolume(6);
+    spellSound.setVolume(0.2);
     spellSound.play();
 }
 
