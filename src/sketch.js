@@ -78,6 +78,9 @@ function draw() {
       drawStatusBackground();
       drawStars(player);
       drawHearts(player);
+
+      // Shows the player which dungeon they are in
+      drawDungeonLevel();
     }
   }
 }
@@ -285,9 +288,22 @@ function drawUpgrades(upgrade, pedestal) {
 function drawStatusBackground() {
   const size = 32;
   const padding = 8;
-  const barWidth = 6 * (size + 4) - 4 + padding * 2;
   const barHeight = 50 - 10 + size + padding * 2;
+  push();
   noStroke();
+  fill(255, 127);
+  rect(0, 0, width, barHeight + (10 - padding));
+  pop();
+}
+
+// Lets the player know which level they are on
+function drawDungeonLevel() {
+  push();
   fill(255);
-  rect(10 - padding, 10 - padding, barWidth, barHeight, 8);
+  stroke(0);
+  strokeWeight(3);
+  textSize(24);
+  textAlign(CENTER, TOP);
+  text(currentArea === 'safe' ? 'Safe Zone' : 'Dungeon ' + dungeonLevel, width / 2, 10);
+  pop();
 }
