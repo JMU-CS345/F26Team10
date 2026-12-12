@@ -11,6 +11,8 @@ let deathSprite;
 let play_button;
 let settings_background;
 let death_screen;
+let basicBackgroundSprite;
+let chooseCharacterSprite;
 let heartImages = {};
 let starImages = {};
 
@@ -56,6 +58,8 @@ function preload() {
     deathSprite = loadImage('src/art/Death.png');
     settings_background = loadImage('src/art/Settings_Background.png');
     death_screen = loadImage('src/art/Death_Screen.png');
+    basicBackgroundSprite = loadImage('src/art/BasicBackground.png');
+    chooseCharacterSprite = loadImage('src/art/ChooseCharacter.png');
     loadInventoryImages();
 
     backgroundMusic = loadSound('src/sound/backgroundMusic.mp3');

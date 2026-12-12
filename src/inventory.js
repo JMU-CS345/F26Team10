@@ -101,6 +101,8 @@ function drawInventory() {
         image(selectedItem, panelX + boxX, panelY + boxY, boxW, boxH);
     }
     drawInvCloseButton();
+    drawPotionInfo();
+    drawSwordInfo();
 }
 
 function drawInventoryButton() {
@@ -156,5 +158,10 @@ function inventoryClick() {
     if (col >= 0 && col < 4 && row >= 0 && row < 4 && index < itemImages.length) {
         selectedItem = itemImages[index];
     }
+}
+
+function selectDefaultItem() {
+    const i = items.findIndex(item => item.file === 'Blue_Sword.png');
+    selectedItem = itemImages[i];
 }
 

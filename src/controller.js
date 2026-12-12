@@ -26,25 +26,25 @@ class PlayerController {
                 this.player.setX(this.playerX -= gridDivision)
                 this.playerX = this.player.getX();
                 this.player.setDirection('left')
-                this.player.setSprite(characters[this.class].files[1]);
+                this.player.setSprite(characters[this.player.getClassID()].files[1]);
                 break;
             case 'd':
                 this.player.setX(this.playerX += gridDivision)
                 this.playerX = this.player.getX();
                 this.player.setDirection('right')
-                this.player.setSprite(characters[this.class].files[3]);
+                this.player.setSprite(characters[this.player.getClassID()].files[3]);
                 break;
             case 's':
                 this.player.setY(this.playerY += gridDivision)
                 this.playerY = this.player.getY();
                 this.player.setDirection('down')
-                this.player.setSprite(characters[this.class].files[0]);
+                this.player.setSprite(characters[this.player.getClassID()].files[0]);
                 break;
             case 'w':
                 this.player.setY(this.playerY -= gridDivision)
                 this.playerY = this.player.getY();
                 this.player.setDirection('up')
-                this.player.setSprite(characters[this.class].files[2]);
+                this.player.setSprite(characters[this.player.getClassID()].files[2]);
                 break;
         }
     }
@@ -102,52 +102,35 @@ class PlayerController {
     }
 
     attack() {
-        let currentTime = millis();
+        if (!loaded || !isRunning || isSettingsOpen || isInventoryOpen) return;
 
-        if (!loaded || !isRunning || isSettingsOpen || isInventoryOpen) {
-            return;
-        }
+        const currentTime = millis();
+        if (currentTime - this.lastAttackTime < this.attackCooldown) return;
 
-        if (currentTime - this.lastAttackTime < this.attackCooldown) {
-            return;
-        }
-
+        const potion = selectedPotion();
+        if (potion && !potionCanBeUsed(potion)) return;
         this.lastAttackTime = currentTime;
         this.isAttacking = true;
         this.attackStartTime = currentTime;
 
-        let hitEnemy = false;
-        let killedEnemy = false;
-
-        for (const controller of enemyControllerArray) {
-            let enemy = controller.enemy;
-
-            if (!enemy.isAlive()) continue;
-
-            if (this.isEnemyInAttackRange(enemy)) {
-                hitEnemy = true;
-                enemy.takeDamage(this.player.getDamage());
-
-                if (enemy.isAlive()) {
-                    controller.stun(1000);
-                    controller.knockback(this.player.getDirection());
-                } else {
-                    killedEnemy = true;
-                }
-            }
+        if (potion) {
+            castPotion(this, potion);
+            return;
         }
-        const index = itemImages.indexOf(selectedItem);
-        const usingPotion = index !== -1 && items[index].type === 'potion';
 
-        let attackSound;
-        if (killedEnemy) {
-            attackSound = enemyDeath;
-        } else if (hitEnemy) {
-            attackSound = usingPotion ?
-                potionHitSound :
-                enemySlash;
-        } else {
-            attackSound = usingPotion ? potionSound : swordSound;
+        let attackSound = swordSound;
+        for (const controller of enemyControllerArray) {
+            const enemy = controller.enemy;
+            if (!enemy.isAlive() || !this.isEnemyInAttackRange(enemy)) continue;
+
+            enemy.takeDamage(this.player.getDamage());
+            if (enemy.isAlive()) {
+                controller.stun(1000);
+                controller.knockback(this.player.getDirection());
+                if (attackSound !== enemyDeath) attackSound = enemySlash;
+            } else {
+                attackSound = enemyDeath;
+            }
         }
         attackSound.setVolume(6);
         attackSound.play();
@@ -188,7 +171,7 @@ class PlayerController {
         }
 
         const index = itemImages.indexOf(selectedItem);
-        const weaponSprite = index === -1 ? attackSprite : attackImages[index];
+        const weaponSprite = index === -1 ? attackImages[13] : attackImages[index];
 
         let angle = 0;
         let offsetX = 0;

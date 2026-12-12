@@ -33,8 +33,11 @@ function draw() {
   if (isRunning) {
     if (loaded) {
       if (!player.isAlive()) {
-        backgroundMusic.stop();
-        dyingSound.play();
+        if (!dyingSoundPlayed) {
+          dyingSoundPlayed = true;
+          backgroundMusic.stop();
+          dyingSound.play();
+        }
         gameOver();
         return;
       }
@@ -55,7 +58,9 @@ function draw() {
 
       drawSettings();
       drawInventoryButton();
+      if (isRunning) updateMana();
       drawInventory();
+      drawStatusBackground();
       drawStars(player);
       drawHearts(player);
     }
@@ -63,10 +68,8 @@ function draw() {
 }
 
 function drawSelect() {
-  fill(0);
-  noStroke();
-  textSize(40);
-  text('CHOOSE YOUR CHARACTER', width / 2, 150);
+  image(basicBackgroundSprite, 0, 0);
+  image(chooseCharacterSprite, 400, 100);
 
   if (loaded) {
     for (let i = 0; i < characters.length; i++) {
@@ -216,8 +219,18 @@ function drawStars(player) {
   for (let i = 0; i < player.maxMana / 2; i++) {
     const remaining = player.getMana() - i * 2;
     const image_ = remaining >= 2 ? starImages.full
-      : remaining === 1 ? starImages.half
+      : remaining >= 1 ? starImages.half
         : starImages.empty;
     image(image_, 10 + i * (size + 4), 10, size, size);
   }
+}
+
+function drawStatusBackground() {
+  const size = 32;
+  const padding = 8;
+  const barWidth = 6 * (size + 4) - 4 + padding * 2;
+  const barHeight = 50 - 10 + size + padding * 2;
+  noStroke();
+  fill(255);
+  rect(10 - padding, 10 - padding, barWidth, barHeight, 8);
 }
