@@ -160,7 +160,7 @@ class PlayerController {
                 attackSound = enemyDeath;
             }
         }
-        attackSound.setVolume(1);
+        attackSound.setVolume(0.2);
         attackSound.play();
 
         // Attack walls
@@ -175,7 +175,7 @@ class PlayerController {
         // Attack pedestals
         this.hitPedestals(false);
 
-        attackSound.setVolume(6);
+        attackSound.setVolume(0.2);
         attackSound.play();
     }
 
