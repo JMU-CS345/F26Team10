@@ -41,18 +41,32 @@ function draw() {
         gameOver();
         return;
       }
+      handleMovement();
       drawBackground();
       drawGrid();
       drawPlayer();
-      playerController.drawAttack();
       drawWalls();
+      playerController.drawAttack();
+
+      if (currentArea === 'dungeon') {
+        updateDoorState();
+      }
+
+      if (currentArea === 'safe') {
+        drawPedestals();
+        updatePedestals();
+      }
+
+      if (door.getOpen()) {
+        drawDoor();
+      }
 
       entitiesAlive();
       drawEnemies();
 
+      enemyCollision();
       if (millis() - lastTime >= interval) {
         lastTime = millis();
-        enemyCollision();
         updateEnemies();
       }
 
@@ -137,7 +151,8 @@ function drawWalls() {
 }
 
 function drawBackground() {
-  image(backgroundSprite, 0, 0);
+  if (currentArea === 'safe') image(backgroundSprite.safe, 0, 0);
+  else if (currentArea === 'dungeon') image(backgroundSprite.dungeon, 0, 0);
 }
 
 function drawEnemies() {
@@ -225,6 +240,45 @@ function drawStars(player) {
   }
 }
 
+function drawDoor() {
+  if (currentArea === 'dungeon') {
+    updateDoorState();
+  }
+  push();
+
+  translate(1598, 312);
+  scale(-1, 1);
+
+  image(door.getSprite(), 0, 0);
+
+  pop();
+}
+
+function drawPedestals() {
+  for (let pedestal of pedestalArray) {
+    image(pedestal.getSprite(), pedestal.getX(), pedestal.getY(), 50, 50);
+    drawUpgrades(pedestal.getHeldItem(), pedestal);
+  }
+}
+
+function drawUpgrades(upgrade, pedestal) {
+  switch (upgrade) {
+    case Upgrades.HEAL:
+      image(heartImages.full, pedestal.getX() + 10, pedestal.getY() - 10)
+      break;
+    case Upgrades.MAXHEALTH:
+      image(heartImages.empty, pedestal.getX() + 10, pedestal.getY() - 10)
+      break;
+    case Upgrades.MANA:
+      image(starImages.full, pedestal.getX() + 10, pedestal.getY() - 10)
+      break;
+    case Upgrades.MAXMANA:
+      image(starImages.empty, pedestal.getX() + 10, pedestal.getY() - 10)
+      break;
+    case Upgrades.DAMAGE:
+      image(attackSprite, pedestal.getX() + 10, pedestal.getY() - 10)
+      break;
+  }
 function drawStatusBackground() {
   const size = 32;
   const padding = 8;

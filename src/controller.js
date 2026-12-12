@@ -4,12 +4,14 @@ class PlayerController {
         this.playerX = player.getX();
         this.playerY = player.getY();
         this.class = player.getClassID();
-        this.attackCooldown = 700;
+        this.attackCooldown = 500;
 
         this.isAttacking = false;
         this.attackStartTime = 0;
         this.attackDuration = 200;
         this.lastAttackTime = -Infinity;
+        this.moveCooldown = 150;
+        this.lastMoveTime = 0;
     }
 
     move(key) {
@@ -17,9 +19,18 @@ class PlayerController {
             return;
         }
 
-        if (!this.checkCollision(key)) {
+        // Calculate the next tile to the right
+        if (!this.checkCollision(key) && !canEnterDoor()) {
             return;
         }
+
+        let currentTime = millis();
+
+        if (currentTime - this.lastMoveTime < this.moveCooldown) {
+            return;
+        }
+
+        this.lastMoveTime = currentTime;
 
         switch (key) {
             case 'a':
@@ -29,10 +40,24 @@ class PlayerController {
                 this.player.setSprite(characters[this.player.getClassID()].files[1]);
                 break;
             case 'd':
+                this.player.setDirection('right');
+                this.player.setSprite(characters[this.class].files[3]);
+
+                // Check whether the player is entering the door
+                let nextX = this.playerX + gridDivision;
+                let nextY = this.playerY;
+
+                if (door && nextX === door.getX() + 50 && nextY === door.getY()) {
+                    if (!door.getOpen()) {
+                        return;
+                    }
+                    areaTransition();
+                    this.playerX = this.player.getX();
+                    this.playerY = this.player.getY();
+                    return;
+                }
                 this.player.setX(this.playerX += gridDivision)
                 this.playerX = this.player.getX();
-                this.player.setDirection('right')
-                this.player.setSprite(characters[this.player.getClassID()].files[3]);
                 break;
             case 's':
                 this.player.setY(this.playerY += gridDivision)
@@ -55,7 +80,7 @@ class PlayerController {
                 return this.playerX - gridDivision > 0 && !this.wallCollision('a');
 
             case 'd':
-                return this.playerX + gridDivision < mapSize - 50 && !this.wallCollision('d');
+                return this.playerX + gridDivision < mapSize - 50 && !this.wallCollision('d') && !canEnterDoor();
 
             case 's':
                 return this.playerY + gridDivision < (mapSize / 2) - 50 && !this.wallCollision('s');
@@ -110,15 +135,12 @@ class PlayerController {
         const potion = selectedPotion();
         if (potion && !potionCanBeUsed(potion)) return;
         this.lastAttackTime = currentTime;
+
         this.isAttacking = true;
         this.attackStartTime = currentTime;
 
-        if (potion) {
-            castPotion(this, potion);
-            return;
-        }
+        let attackSound = swordSound
 
-        let attackSound = swordSound;
         for (const controller of enemyControllerArray) {
             const enemy = controller.enemy;
             if (!enemy.isAlive() || !this.isEnemyInAttackRange(enemy)) continue;
@@ -134,6 +156,25 @@ class PlayerController {
         }
         attackSound.setVolume(6);
         attackSound.play();
+
+        // Attack walls
+        for (const wall of wallArray) {
+            if (!wall.isAlive()) continue;
+
+            if (this.isEnemyInAttackRange(wall)) {
+                wall.takeDamage(this.player.getDamage());
+            }
+        }
+
+        // Attack pedestals
+        for (const pedestal of pedestalArray) {
+            if (!pedestal.isAlive()) continue;
+
+            if (this.isEnemyInAttackRange(pedestal)) {
+                pedestal.takeDamage(this.player.getDamage());
+                updatePedestals();
+            }
+        }
     }
 
     isEnemyInAttackRange(enemy) {
@@ -206,6 +247,14 @@ class PlayerController {
         if (this.player.getDirection() === Direction.LEFT) scale(-1, 1);
         image(weaponSprite, 0, 0, 50, 50);
         pop();
+    }
+
+    setPosition(x, y) {
+        this.player.setX(x);
+        this.player.setY(y);
+
+        this.playerX = x;
+        this.playerY = y;
     }
 }
 

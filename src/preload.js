@@ -1,9 +1,10 @@
-let wallSprite;
-let backgroundSprite;
+
 let start_background;
 let mouseSprite;
 let spiderSprite;
 let snakeSprite;
+let moleSprite;
+let snailSprite;
 let start_logo;
 let attackSprite;
 let potionUseSprite;
@@ -11,6 +12,10 @@ let deathSprite;
 let play_button;
 let settings_background;
 let death_screen;
+let doorSprite;
+let pedestalSprite;
+let wallSprite = {};
+let backgroundSprite = {};
 let basicBackgroundSprite;
 let chooseCharacterSprite;
 let heartImages = {};
@@ -45,19 +50,27 @@ function preload() {
     starImages.empty = loadImage('src/art/Empty_Star.png');
     starImages.half = loadImage('src/art/Half_Star.png');
     starImages.full = loadImage('src/art/Full_Star.png');
-  
-    wallSprite = loadImage('src/art/Wall_Sprite.png');
-    backgroundSprite = loadImage('src/art/Dungeon_Background.png');
+
+    wallSprite.full = loadImage('src/art/Wall_Sprite.png');
+    wallSprite.broken = loadImage('src/art/Broken_Wall.png')
+    backgroundSprite.dungeon = loadImage('src/art/Dungeon_Background.png');
+    backgroundSprite.safe = loadImage('src/art/Safe_Background.png');
     start_background = loadImage('src/art/Start_Background.png');
+    
     mouseSprite = loadImage('src/art/Mouse.png');
     spiderSprite = loadImage('src/art/Spider.png');
     snakeSprite = loadImage('src/art/Snake.png');
+    moleSprite = loadImage('src/art/Mole.png');
+    snailSprite = loadImage('src/art/Snail.png');
+
     start_logo = loadImage('src/art/Start_Logo.png');
     attackSprite = loadImage('src/art/Sword_Attack.png');
     potionUseSprite = loadImage('src/art/Potion_Use.png');
     deathSprite = loadImage('src/art/Death.png');
     settings_background = loadImage('src/art/Settings_Background.png');
     death_screen = loadImage('src/art/Death_Screen.png');
+    doorSprite = loadImage('src/art/Door.png');
+    pedestalSprite = loadImage('src/art/Pedestal.png');
     basicBackgroundSprite = loadImage('src/art/BasicBackground.png');
     chooseCharacterSprite = loadImage('src/art/ChooseCharacter.png');
     loadInventoryImages();

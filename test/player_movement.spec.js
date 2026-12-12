@@ -2,16 +2,21 @@ describe("Player movement", function () {
 
   let player;
   let playerController;
-  let wallArray;
   
   beforeEach(function() {
     loaded = true;
     isRunning = true;
+    isInventoryOpen = false;
+    gridDivision = 50;
+    mapSize = 1600;
     player = new Player(125, 125, 5, 10);
     playerController = new PlayerController(player);
+    door = new Door(500, 500);
     player.setSprite(characters[0].files[0]);
     wallArray = [];
-    
+    window.millis = function() {
+    return 1000;
+};
   });
 
 

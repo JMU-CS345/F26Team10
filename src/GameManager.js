@@ -4,7 +4,12 @@ let loaded = false;
 let spriteHeight;
 let player;
 let exitButton2;
-let enemyControllerArray = [];
+let currentArea;
+let door;
+let pedestalArray;
+let enemyArray;
+let enemyControllerArray;
+let wallArray;
 let dyingSoundPlayed = false;
 
 function showStartScreen() {
@@ -18,6 +23,10 @@ function showStartScreen() {
     textSize(70);
     textAlign(CENTER, CENTER);
     fill(255);
+
+    if (button) {
+        button.remove();
+    }
     button = createImg('src/art/PlayButton.png', 'Play');
     button.position(700, 450);
     button.size(200, 200);
@@ -29,7 +38,10 @@ function showStartScreen() {
 function startGame() {
     if (isSelecting) return;
     isSelecting = true;
-    button.remove();
+    if (button) {
+        button.remove();
+        button = null;
+    }
 
     for (let i = 0; i < characters.length; i++) {
         let b = createImg("src/art/" + characters[i].name +"_Text.png")
@@ -88,34 +100,24 @@ function gameOver() {
 }
 
 function initializeGame() {
+    currentArea = 'safe';
+
     // Create player
-    player = new Player(400, 400, 6, 10);
+    player = new Player(50, 350, 6, 10);
     playerController = new PlayerController(player);
+
+    //Create door
+    door = new Door(1500, 350);
+
+    //Create upgrade pedestals
+    pedestalArray = [];
 
     // Create walls
     wallArray = [];
-    for (let i = 0; i < 5; i++) {
-        wallArray.push(new Wall(50 * i, 50 * i));
-    }
 
     // Create enemies and their controllers
     enemyArray = [];
     enemyControllerArray = [];
-
-    let enemyTypes = Object.values(EnemyType);
-
-    for (let i = 0; i < 3; i++) {
-        let enemy = new Enemy(
-            50 + (50 * i),
-            100 + (50 * i),
-            enemyTypes[i]
-        );
-
-        enemyArray.push(enemy);
-        enemyControllerArray.push(
-            new EnemyController(enemy, player)
-        );
-    }
 
     // Reset timers
     lastDamageTime = -Infinity;
@@ -152,4 +154,58 @@ function resetGame() {
     lastTime = millis();
 
     showStartScreen();
+}
+
+function canEnterDoor() {
+    if (!player || !door) {
+        return false;
+    }
+    return player.getX() === door.getX() && player.getY() === door.getY();
+}
+
+function areaTransition() {
+    if (currentArea === 'safe') {
+        // Enter dungeon
+        currentArea = 'dungeon';
+
+        // Generate a fresh dungeon
+        generateDungeon();
+
+        // Move player to dungeon entrance
+        playerController.setPosition(50, 350);
+    }
+    else if (currentArea === 'dungeon') {
+        // Return to safe area
+        currentArea = 'safe';
+
+        // Remove the dungeon
+        wallArray = [];
+        enemyArray = [];
+        enemyControllerArray = [];
+        generateSafeArea();
+
+        // Move player to safe area entrance
+        playerController.setPosition(50, 350);
+    }
+}
+function updateDoorState() {
+    if (currentArea !== 'dungeon') return;
+
+    // Check whether any enemies are still alive
+    let enemiesRemaining = enemyArray.some(enemy => enemy.isAlive());
+
+    // Door opens when no enemies remain
+    door.setOpen(!enemiesRemaining);
+}
+
+function updatePedestals() {
+    for (let pedestal of pedestalArray) {
+        if (!pedestal.isAlive()) {
+            player.upgrade(pedestal.getHeldItem());
+
+            // Remove both pedestals
+            pedestalArray = [];
+            break;
+        }
+    }
 }
