@@ -74,6 +74,7 @@ function draw() {
       drawInventoryButton();
       if (isRunning) updateMana();
       drawInventory();
+      drawStatusBackground();
       drawStars(player);
       drawHearts(player);
     }
@@ -278,4 +279,12 @@ function drawUpgrades(upgrade, pedestal) {
       image(attackSprite, pedestal.getX() + 10, pedestal.getY() - 10)
       break;
   }
+function drawStatusBackground() {
+  const size = 32;
+  const padding = 8;
+  const barWidth = 6 * (size + 4) - 4 + padding * 2;
+  const barHeight = 50 - 10 + size + padding * 2;
+  noStroke();
+  fill(255);
+  rect(10 - padding, 10 - padding, barWidth, barHeight, 8);
 }

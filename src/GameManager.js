@@ -62,6 +62,7 @@ function chooseCharacter(i) {
     player.setSprite(down);
     player.setClassID(i)
     resetPotions();
+    selectDefaultItem();
 
     for (let b of charButtons) b.remove();
     charButtons = [];
