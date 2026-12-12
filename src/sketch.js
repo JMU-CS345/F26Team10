@@ -279,6 +279,7 @@ function drawUpgrades(upgrade, pedestal) {
       image(attackSprite, pedestal.getX() + 10, pedestal.getY() - 10)
       break;
   }
+}
 function drawStatusBackground() {
   const size = 32;
   const padding = 8;
