@@ -26,7 +26,7 @@ const characters = [
         files: ['src/art/Ice_Down.png', 'src/art/Ice_Left.png', 'src/art/Ice_Up.png', 'src/art/Ice_Right.png'],
     },
     {
-        name: 'Psychic',
+        name: 'Mind',
         files: ['src/art/Mind_Down.png', 'src/art/Mind_Left.png', 'src/art/Mind_Up.png', 'src/art/Mind_Right.png'],
     },
 ];
