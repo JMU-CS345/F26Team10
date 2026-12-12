@@ -11,6 +11,7 @@ let enemyArray;
 let enemyControllerArray;
 let wallArray;
 let dyingSoundPlayed = false;
+let dungeonLevel = 0;
 
 function showStartScreen() {
     if (button) button.remove();
@@ -44,7 +45,7 @@ function startGame() {
     }
 
     for (let i = 0; i < characters.length; i++) {
-        let b = createImg("src/art/" + characters[i].name +"_Text.png")
+        let b = createImg("src/art/" + characters[i].name + "_Text.png")
         b.size(120, 40);
         b.position(540 + i * 200, 500);
         b.mouseClicked(() => chooseCharacter(i));
@@ -112,16 +113,15 @@ function initializeGame() {
     //Create upgrade pedestals
     pedestalArray = [];
 
-    // Create walls
-    wallArray = [];
-
-    // Create enemies and their controllers
-    enemyArray = [];
-    enemyControllerArray = [];
-
     // Reset timers
     lastDamageTime = -Infinity;
     lastTime = millis();
+
+    // Starts at a safe zone
+    wallArray = [];
+    enemyArray = [];
+    enemyControllerArray = [];
+    dungeonLevel = 0;
 }
 
 function resetGame() {
@@ -167,6 +167,9 @@ function areaTransition() {
     if (currentArea === 'safe') {
         // Enter dungeon
         currentArea = 'dungeon';
+        pedestalArray = [];
+        // Increase level/difficulty
+        dungeonLevel++;
 
         // Generate a fresh dungeon
         generateDungeon();

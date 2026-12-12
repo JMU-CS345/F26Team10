@@ -17,8 +17,8 @@ class Pedestal extends Entity {
         return this.heldItem;
     }
 
-    setHeldItem() {
-        this.heldItem;
+    setHeldItem(item) {
+        this.heldItem = item;
     }
 
     getRandomUpgrade() {
