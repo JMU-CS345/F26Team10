@@ -57,7 +57,7 @@ function castPotion(controller, potion) {
             }
         }
     }
-    spellSound.setVolume(6);
+    spellSound.setVolume(4);
     spellSound.play();
 }
 
