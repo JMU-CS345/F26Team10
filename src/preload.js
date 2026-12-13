@@ -9,7 +9,6 @@ let start_logo;
 let attackSprite;
 let potionUseSprite;
 let deathSprite;
-let play_button;
 let settings_background;
 let death_screen;
 let doorSprite;
@@ -56,7 +55,7 @@ function preload() {
     backgroundSprite.dungeon = loadImage('src/art/Dungeon_Background.png');
     backgroundSprite.safe = loadImage('src/art/Safe_Background.png');
     start_background = loadImage('src/art/Start_Background.png');
-    
+
     mouseSprite = loadImage('src/art/Mouse.png');
     spiderSprite = loadImage('src/art/Spider.png');
     snakeSprite = loadImage('src/art/Snake.png');

@@ -74,6 +74,7 @@ function chooseCharacter(i) {
 
     createSettingsButton();
     drawInventoryButton();
+    backgroundMusic.setVolume(soundLevel());
     backgroundMusic.loop();
 }
 
@@ -93,8 +94,8 @@ function gameOver() {
     image(death_screen, 0, 0);
 
     if (!exitButton2) {
-        exitButton2 = createButton('RESTART');
-        exitButton2.size(200, 40);
+        exitButton2 = createImg('src/art/Restart_Button.png', 'Restart');
+        exitButton2.size(200, 75);
         exitButton2.position(700, 700);
         exitButton2.mousePressed(resetGame);
     }

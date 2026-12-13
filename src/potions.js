@@ -82,8 +82,7 @@ function castPotion(controller, potion) {
             }
         }
     }
-    spellSound.setVolume(6);
-    spellSound.play();
+    playSoundEffects(spellSound);
 }
 
 // Every 1 second, 1 mana is restored
