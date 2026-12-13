@@ -48,4 +48,8 @@ function handleMovement() {
     else if (keyIsDown(DOWN_ARROW) || keyIsDown(83)) {
         playerController.move('s');
     }
+
+    if (key === 'k' || key === 'K') {
+        playerController.killAllEnemies(); // use whatever your instance is called
+    }
 }

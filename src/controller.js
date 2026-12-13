@@ -178,6 +178,24 @@ class PlayerController {
         playSoundEffects(attackSound);
     }
 
+        killAllEnemies() {
+        if (!loaded || !isRunning || isSettingsOpen || isInventoryOpen) return;
+
+        let killedAny = false;
+        for (const controller of enemyControllerArray) {
+            const enemy = controller.enemy;
+            if (!enemy.isAlive()) continue;
+
+            enemy.takeDamage(Infinity); // overkill so it always dies
+            killedAny = true;
+        }
+
+        if (killedAny) {
+            enemyDeath.setVolume(0.2);
+            enemyDeath.play(); // one sound instead of one per enemy
+        }
+    }
+    
     hitPedestals(area) {
         for (const pedestal of pedestalArray) {
             if (!pedestal.isAlive()) continue;
