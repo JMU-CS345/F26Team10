@@ -37,6 +37,9 @@ function draw() {
           dyingSoundPlayed = true;
           backgroundMusic.stop();
           playSoundEffects(dyingSound);
+          isInventoryOpen = false;
+          closeSettings();
+          if (settingsButton) settingsButton.hide();
         }
         gameOver();
         return;
@@ -298,11 +301,19 @@ function drawStatusBackground() {
 // Lets the player know which level they are on
 function drawDungeonLevel() {
   push();
-  fill(255);
-  stroke(0);
-  strokeWeight(3);
-  textSize(24);
-  textAlign(CENTER, TOP);
-  text(currentArea === 'safe' ? 'Safe Zone' : 'Dungeon ' + dungeonLevel, width / 2, 10);
+  if (currentArea === 'safe') {
+    image(safeZoneSprite, width / 2 - 200 / 2, 0, 200, 50);
+  } else {
+    const label = String(dungeonLevel);
+    const gap = 10;
+    fill(0);
+    textSize(30);
+    textAlign(LEFT, CENTER);
+    const total = 150 + gap + textWidth(label);
+    const startX = width / 2 - total / 2;
+
+    image(dungeonLevelSprite, startX, 0, 150, 50);
+    text(label, startX + 150 + gap, 28);
+  }
   pop();
 }
