@@ -283,6 +283,7 @@ function drawUpgrades(upgrade, pedestal) {
       break;
   }
 }
+
 function drawStatusBackground() {
   const size = 32;
   const padding = 8;
