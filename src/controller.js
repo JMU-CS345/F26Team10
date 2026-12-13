@@ -175,8 +175,7 @@ class PlayerController {
         // Attack pedestals
         this.hitPedestals(false);
 
-        attackSound.setVolume(0.2);
-        attackSound.play();
+        playSoundEffects(attackSound);
     }
 
     hitPedestals(area) {

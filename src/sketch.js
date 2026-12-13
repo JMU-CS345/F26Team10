@@ -36,8 +36,7 @@ function draw() {
         if (!dyingSoundPlayed) {
           dyingSoundPlayed = true;
           backgroundMusic.stop();
-          dyingSound.setVolume(0.2);
-          dyingSound.play();
+          playSoundEffects(dyingSound);
         }
         gameOver();
         return;
