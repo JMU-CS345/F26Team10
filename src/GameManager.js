@@ -45,7 +45,7 @@ function startGame() {
     }
 
     for (let i = 0; i < characters.length; i++) {
-        let b = createImg("src/art/" + characters[i].name + "_Text.png")
+        let b = createImg("src/art/" + characters[i].name + "_Text.png", 'Mage');
         b.size(120, 40);
         b.position(540 + i * 200, 500);
         b.mouseClicked(() => chooseCharacter(i));

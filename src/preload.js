@@ -19,6 +19,8 @@ let basicBackgroundSprite;
 let chooseCharacterSprite;
 let heartImages = {};
 let starImages = {};
+let safeZoneSprite;
+let dungeonLevelSprite;
 
 const characters = [
     {
@@ -72,6 +74,8 @@ function preload() {
     pedestalSprite = loadImage('src/art/Pedestal.png');
     basicBackgroundSprite = loadImage('src/art/BasicBackground.png');
     chooseCharacterSprite = loadImage('src/art/ChooseCharacter.png');
+    safeZoneSprite = loadImage('src/art/Safe_Zone.png');
+    dungeonLevelSprite = loadImage('src/art/DungeonSprite.png');
     loadInventoryImages();
 
     backgroundMusic = loadSound('src/sound/backgroundMusic.mp3');
