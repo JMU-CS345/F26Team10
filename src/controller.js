@@ -133,15 +133,22 @@ class PlayerController {
         if (currentTime - this.lastAttackTime < this.attackCooldown) return;
 
         const potion = selectedPotion();
-        if (potion && !potionCanBeUsed(potion)) return;
-        this.lastAttackTime = currentTime;
+        if (potion && this.hitPedestals(potion.area)) {
+            this.lastAttackTime = currentTime;
+            this.isAttacking = true;
+            this.attackStartTime = currentTime;
+            playSoundEffects(enemySlash);
+            return;
+        }
 
+        if (potion && !potionCanBeUsed(potion)) return;
+
+        this.lastAttackTime = currentTime;
         this.isAttacking = true;
         this.attackStartTime = currentTime;
 
         if (potion) {
             castPotion(this, potion);
-            this.hitPedestals(potion.area);
             return;
         }
 
@@ -197,6 +204,7 @@ class PlayerController {
     }
     
     hitPedestals(area) {
+        let hitAny = false;
         for (const pedestal of pedestalArray) {
             if (!pedestal.isAlive()) continue;
 
@@ -207,8 +215,10 @@ class PlayerController {
             if (inRange) {
                 pedestal.takeDamage(this.player.getDamage());
                 updatePedestals();
+                hitAny = true;
             }
         }
+        return hitAny;
     }
 
     isEnemyInAttackRange(enemy) {

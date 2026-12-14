@@ -75,7 +75,6 @@ function draw() {
 
       drawSettings();
       drawInventoryButton();
-      if (isRunning) updateMana();
       drawInventory();
       drawStatusBackground();
       drawStars(player);
