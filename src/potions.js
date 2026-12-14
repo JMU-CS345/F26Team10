@@ -85,13 +85,6 @@ function castPotion(controller, potion) {
     playSoundEffects(spellSound);
 }
 
-// Every 1 second, 1 mana is restored
-function updateMana() {
-    if (isRunning && !isSettingsOpen && !isInventoryOpen) {
-        player.setMana(player.getMana() + deltaTime / 1000);
-    }
-}
-
 // Shows details about a potion when your mouse hovers over it in the inventory
 function drawPotionInfo() {
     const col = Math.floor((mouseX - (panelX + gridX)) / cellW);
