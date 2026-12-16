@@ -127,6 +127,7 @@ class PlayerController {
     }
 
     attack() {
+        //checks if able to attack
         if (!loaded || !isRunning || isSettingsOpen || isInventoryOpen) return;
 
         const currentTime = millis();
