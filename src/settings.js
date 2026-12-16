@@ -14,9 +14,9 @@ const h = 400;
 const volStep = 5;
 
 function createSettingsButton() {
-  settingsButton = createButton('SETTINGS');
-  settingsButton.size(80, 30);
-  settingsButton.position(mapSize - 90, 10);
+  settingsButton = createImg('src/art/Settings_Button.png', 'Settings');
+  settingsButton.size(176, 66);
+  settingsButton.position(mapSize - 188, 10);
   settingsButton.mouseClicked(openSettings);
 }
 
@@ -42,40 +42,40 @@ function openSettings() {
   volUp.attribute('aria-label', 'Increase volume');
   volUp.mouseClicked(() => changeVolume(volStep));
 
-  exitButton = createButton('RESTART');
-  exitButton.size(200, 40);
-  exitButton.position(700, 500);
+  exitButton = createImg('src/art/Restart_Button.png', 'Restart');
+  exitButton.size(176, 66);
+  exitButton.position(710, 460);
   exitButton.mouseClicked(exitToStart);
 
   closeButton.elt.focus();
 }
 
 function closeSettings() {
-    isSettingsOpen = false;
+  isSettingsOpen = false;
 
-    if (closeButton) {
-        closeButton.remove();
-        closeButton = null;
-    }
+  if (closeButton) {
+    closeButton.remove();
+    closeButton = null;
+  }
 
-    if (volDown) {
-        volDown.remove();
-        volDown = null;
-    }
+  if (volDown) {
+    volDown.remove();
+    volDown = null;
+  }
 
-    if (volUp) {
-        volUp.remove();
-        volUp = null;
-    }
+  if (volUp) {
+    volUp.remove();
+    volUp = null;
+  }
 
-    if (exitButton) {
-        exitButton.remove();
-        exitButton = null;
-    }
+  if (exitButton) {
+    exitButton.remove();
+    exitButton = null;
+  }
 
-    if (settingsButton && isRunning) {
-        settingsButton.show();
-    }
+  if (settingsButton && isRunning) {
+    settingsButton.show();
+  }
 }
 
 function toggleSettings() {
@@ -88,29 +88,11 @@ function toggleSettings() {
 
 function changeVolume(amount) {
   volume = constrain(volume + amount, 0, 100);
-  if (backgroundMusic) backgroundMusic.setVolume(volume / 100);
+  if (backgroundMusic) backgroundMusic.setVolume(soundLevel());
 }
 
 function exitToStart() {
-  isRunning = false;
-  isSelecting = true;
-  isSettingsOpen = false;
-  isInventoryOpen = false;
-
-  selectedItem = null;
-
-  showStartScreen();
-  if (isSettingsOpen) closeSettings();
-  isInventoryOpen = false;
-  selectedItem = null;
-
-  if (settingsButton) {
-    settingsButton.remove();
-    settingsButton = null;
-  }
-
   resetGame();
-  if (button) button.elt.focus();
 }
 
 function drawSettings() {
@@ -134,4 +116,13 @@ function drawSettings() {
   textSize(30);
   text(volume, x + w / 2, 360);
   pop();
+}
+
+function soundLevel() {
+  return volume / 100;
+}
+
+function playSoundEffects(sound) {
+  sound.setVolume(soundLevel() * 2);
+  sound.play();
 }

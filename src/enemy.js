@@ -2,9 +2,9 @@ const EnemyType = Object.freeze({
     MOUSE: 'mouse',
     SPIDER: 'spider',
     SNAKE: 'snake',
+    MOLE: 'mole',
+    SNAIL: 'snail'
 });
-
-let enemyArray = [];
 
 class Enemy extends Entity {
     constructor(x, y, type) {
@@ -32,6 +32,18 @@ class Enemy extends Entity {
                 this.damage = 2;
                 this.dangerValue = 2;
                 this.setSprite(snakeSprite);
+                break;
+            case EnemyType.MOLE:
+                this.health = 2;
+                this.damage = 1;
+                this.dangerValue = 3;
+                this.setSprite(moleSprite);
+                break;
+            case EnemyType.SNAIL:
+                this.health = 4;
+                this.damage = 3;
+                this.dangerValue = 3.5;
+                this.setSprite(snailSprite);
                 break;
         }
     }

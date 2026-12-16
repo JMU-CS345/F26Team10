@@ -33,38 +33,62 @@ function draw() {
   if (isRunning) {
     if (loaded) {
       if (!player.isAlive()) {
-        backgroundMusic.stop();
-        dyingSound.play();
+        if (!dyingSoundPlayed) {
+          dyingSoundPlayed = true;
+          backgroundMusic.stop();
+          playSoundEffects(dyingSound);
+          isInventoryOpen = false;
+          closeSettings();
+          if (settingsButton) settingsButton.hide();
+        }
         gameOver();
         return;
       }
+      handleMovement();
       drawBackground();
       drawGrid();
       drawPlayer();
-      playerController.drawAttack();
       drawWalls();
+      playerController.drawAttack();
+
+      if (currentArea === 'dungeon') {
+        updateDoorState();
+      }
+
+      if (currentArea === 'safe') {
+        drawPedestals();
+        updatePedestals();
+      }
+
+      if (door.getOpen()) {
+        drawDoor();
+      }
 
       entitiesAlive();
       drawEnemies();
 
+      enemyCollision();
       if (millis() - lastTime >= interval) {
         lastTime = millis();
-        enemyCollision();
         updateEnemies();
       }
 
       drawSettings();
       drawInventoryButton();
       drawInventory();
+      drawStatusBackground();
+      drawStars(player);
+      drawHearts(player);
+
+      // Shows the player which dungeon they are in
+      drawDungeonLevel();
     }
   }
 }
 
 function drawSelect() {
-  fill(0);
-  noStroke();
-  textSize(40);
-  text('CHOOSE YOUR CHARACTER', width / 2, 150);
+  image(basicBackgroundSprite, 0, 0);
+  image(chooseCharacterSprite, 400, 100);
 
   if (loaded) {
     for (let i = 0; i < characters.length; i++) {
@@ -132,7 +156,8 @@ function drawWalls() {
 }
 
 function drawBackground() {
-  image(backgroundSprite, 0, 0);
+  if (currentArea === 'safe') image(backgroundSprite.safe, 0, 0);
+  else if (currentArea === 'dungeon') image(backgroundSprite.dungeon, 0, 0);
 }
 
 function drawEnemies() {
@@ -196,4 +221,98 @@ function enemyCollision() {
 
 function mouseClicked() {
   inventoryClick();
+}
+
+function drawHearts(player) {
+  const size = 24;
+  for (let i = 0; i < player.maxHealth / 2; i++) {
+    const remaining = player.getHealth() - i * 2;
+    const image_ = remaining >= 2 ? heartImages.full
+      : remaining === 1 ? heartImages.half
+        : heartImages.empty;
+    image(image_, 10 + i * (size + 4), 60, size, size);
+  }
+}
+
+function drawStars(player) {
+  const size = 24;
+  for (let i = 0; i < player.maxMana / 2; i++) {
+    const remaining = player.getMana() - i * 2;
+    const image_ = remaining >= 2 ? starImages.full
+      : remaining >= 1 ? starImages.half
+        : starImages.empty;
+    image(image_, 10 + i * (size + 4), 10, size, size);
+  }
+}
+
+function drawDoor() {
+  if (currentArea === 'dungeon') {
+    updateDoorState();
+  }
+  push();
+
+  translate(1598, 312);
+  scale(-1, 1);
+
+  image(door.getSprite(), 0, 0);
+
+  pop();
+}
+
+function drawPedestals() {
+  for (let pedestal of pedestalArray) {
+    image(pedestal.getSprite(), pedestal.getX(), pedestal.getY(), 50, 50);
+    drawUpgrades(pedestal.getHeldItem(), pedestal);
+  }
+}
+
+function drawUpgrades(upgrade, pedestal) {
+  switch (upgrade) {
+    case Upgrades.HEAL:
+      image(heartImages.full, pedestal.getX() + 10, pedestal.getY() - 10)
+      break;
+    case Upgrades.MAXHEALTH:
+      image(heartImages.empty, pedestal.getX() + 10, pedestal.getY() - 10)
+      break;
+    case Upgrades.MANA:
+      image(starImages.full, pedestal.getX() + 10, pedestal.getY() - 10)
+      break;
+    case Upgrades.MAXMANA:
+      image(starImages.empty, pedestal.getX() + 10, pedestal.getY() - 10)
+      break;
+    case Upgrades.DAMAGE:
+      image(attackSprite, pedestal.getX() + 10, pedestal.getY() - 10)
+      break;
+  }
+}
+
+function drawStatusBackground() {
+  const size = 32;
+  const padding = 8;
+  const barHeight = 50 - 10 + size + padding * 2;
+  push();
+  noStroke();
+  fill(255, 127);
+  rect(0, 0, width, barHeight + (10 - padding));
+  pop();
+}
+
+// Lets the player know which level they are on
+function drawDungeonLevel() {
+  push();
+  if (currentArea === 'safe') {
+    image(safeZoneSprite, width / 2 - 200 / 2, 0, 200, 50);
+  } else {
+    const label = String(dungeonLevel);
+    const gap = 10;
+    fill(0);
+    textSize(30);
+    textAlign(LEFT, CENTER);
+    const total = 150 + gap + textWidth(label);
+    const startX = width / 2 - total / 2;
+
+    image(dungeonLevelSprite, startX, 0, 150, 50);
+    text(label, startX + 150 + gap, 28);
+  }
+  pop();
 }

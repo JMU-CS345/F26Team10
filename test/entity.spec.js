@@ -95,11 +95,11 @@ describe("Player functions", function () {
     let player;
 
     beforeEach(function () {
-        player = new Player(400, 400, 5, 10);
+        player = new Player(400, 400, 6, 10);
     });
 
     it("Get/Set Attributes", function () {
-        expect(player.getHealth()).toBe(5);
+        expect(player.getHealth()).toBe(6);
 
         expect(player.getDamage()).toBe(1);
 
@@ -110,7 +110,7 @@ describe("Player functions", function () {
         player.setMana(-50);
 
         expect(player.getClassID()).toBe(2);
-        expect(player.getMana()).toBe(50);
+        expect(player.getMana()).toBe(0);
     });
 
     it("Inventory Manipulation", function() {
